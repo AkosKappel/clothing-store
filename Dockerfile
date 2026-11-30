@@ -32,7 +32,7 @@ COPY config/runtime.exs config/
 COPY rel rel
 RUN mix release
 
-FROM ${RUNNER_IMAGE}
+FROM ${RUNNER_IMAGE} AS runtime
 
 # the commit the image was built from, set by CI; `docker image inspect` shows it
 ARG GIT_REVISION=unknown
