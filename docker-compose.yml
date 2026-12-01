@@ -7,7 +7,7 @@ x-logging: &logging
 
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     container_name: ${CONTAINER_PREFIX:-tagline-dev}-db
     restart: unless-stopped
     logging: *logging
