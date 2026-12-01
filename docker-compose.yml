@@ -133,5 +133,5 @@ networks:
 
 volumes:
   uploads:
-  # PostgreSQL 18 data (postgres:18 mounts /var/lib/postgresql)
+  # PostgreSQL 19 data (postgres:19 mounts /var/lib/postgresql)
   dbdata:

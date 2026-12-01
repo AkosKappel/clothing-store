@@ -12,7 +12,7 @@ x-logging: &logging
 
 services:
   db:
-    image: postgres:18
+    image: postgres:19
     container_name: tagline-db
     restart: unless-stopped
     logging: *logging
@@ -136,5 +136,5 @@ networks:
 
 volumes:
   uploads:
-  # PostgreSQL 18 data (postgres:18 mounts /var/lib/postgresql)
+  # PostgreSQL 19 data (postgres:19 mounts /var/lib/postgresql)
   dbdata:
