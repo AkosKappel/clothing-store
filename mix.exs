@@ -40,7 +40,7 @@ defmodule ClothingStore.MixProject do
   # Type `mix help deps` for examples and options.
   defp deps do
     [
-      {:pbkdf2_elixir, "~> 2.3"},
+      {:pbkdf2_elixir, "~> 3.0"},
       {:tzdata, "~> 1.1"},
       {:phoenix, "~> 1.8"},
       {:phoenix_ecto, "~> 4.7"},
