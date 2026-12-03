@@ -34,7 +34,7 @@ Case study: **[akoskappel.dev/projects/modern-fashion-store](https://akoskappel.
 - Elixir 1.20 / OTP 29, Phoenix 1.8, Phoenix LiveView 1.2
 - Tailwind CSS 4 and esbuild, Bandit web server
 - PostgreSQL 19
-- nginx 1.30 in front of the app in production
+- nginx 1.31 in front of the app in production
 - Built as a `mix release` in a multi-stage Docker image
 
 ## Running the app

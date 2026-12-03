@@ -10,8 +10,9 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: {interval: monthly}
+  # /deploy holds the production Compose files
   - package-ecosystem: docker-compose
-    directory: /
+    directories: [/, /deploy]
     schedule: {interval: monthly}
   - package-ecosystem: github-actions
     directory: /
