@@ -173,9 +173,12 @@ defmodule ClothingStore.ProductsTest do
       zalgo = "a" <> String.duplicate("\u0301", 50_000)
       assert String.length(zalgo) == 1
 
-      assert %{title: [_]} = errors_on_attrs(%{title: zalgo})
-      assert %{category: [_]} = errors_on_attrs(%{category: zalgo})
-      assert %{description: [_]} = errors_on_attrs(%{description: zalgo})
+      # each also has 50_001 codepoints, so the character limit fails as well
+      assert "should be at most 400 byte(s)" in errors_on_attrs(%{title: zalgo}).title
+      assert "should be at most 200 byte(s)" in errors_on_attrs(%{category: zalgo}).category
+
+      assert "should be at most 8000 byte(s)" in errors_on_attrs(%{description: zalgo}).description
+
       assert %{photo: [_]} = errors_on_attrs(%{photo: "/images/" <> zalgo})
       assert %{tags: [_]} = errors_on_attrs(%{tags: [zalgo]})
 

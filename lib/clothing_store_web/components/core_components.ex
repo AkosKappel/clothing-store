@@ -494,7 +494,8 @@ defmodule ClothingStoreWeb.CoreComponents do
   attr :max, :any, required: true
 
   defp counter(assigns) do
-    length = assigns.value |> to_string() |> String.length()
+    # codepoints, as Ecto's validate_length counts them
+    length = assigns.value |> to_string() |> String.codepoints() |> length()
     max = String.to_integer(to_string(assigns.max))
     assigns = assign(assigns, length: length, max: max)
 
