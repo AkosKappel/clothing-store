@@ -149,25 +149,32 @@ defmodule ClothingStore.Transactions do
 
   @doc "How many sales were recorded since the start of today (UTC)."
   def count_today do
-    since = DateTime.new!(Date.utc_today(), ~T[00:00:00], "Etc/UTC")
+    since = midnight(Date.utc_today())
     Repo.aggregate(from(t in Transaction, where: t.inserted_at >= ^since), :count)
   end
 
+  # transactions are first in the query's bindings
   defp in_month(query, nil), do: query
 
   defp in_month(query, %Date{} = month) do
-    from = DateTime.new!(Date.beginning_of_month(month), ~T[00:00:00], "Etc/UTC")
-    to = DateTime.new!(month |> Date.end_of_month() |> Date.add(1), ~T[00:00:00], "Etc/UTC")
+    {from, to} = month_range(month, month)
     where(query, [t], t.inserted_at >= ^from and t.inserted_at < ^to)
   end
+
+  # from the start of `first`'s month up to the start of the month after `last`'s, in UTC
+  defp month_range(first, last) do
+    {midnight(Date.beginning_of_month(first)),
+     midnight(last |> Date.end_of_month() |> Date.add(1))}
+  end
+
+  defp midnight(date), do: DateTime.new!(date, ~T[00:00:00], "Etc/UTC")
 
   @doc "Sales count and revenue for each of `months` (first days of months) that had sales."
   def month_totals([]), do: %{}
 
   def month_totals(months) do
     {first, last} = Enum.min_max_by(months, &Date.to_gregorian_days/1)
-    from = DateTime.new!(first, ~T[00:00:00], "Etc/UTC")
-    to = DateTime.new!(last |> Date.end_of_month() |> Date.add(1), ~T[00:00:00], "Etc/UTC")
+    {from, to} = month_range(first, last)
 
     from(t in Transaction,
       where: t.inserted_at >= ^from and t.inserted_at < ^to,
@@ -187,7 +194,7 @@ defmodule ClothingStore.Transactions do
   """
   def daily_units(product_id, days, today \\ Date.utc_today()) do
     first = Date.add(today, -(days - 1))
-    since = DateTime.new!(first, ~T[00:00:00], "Etc/UTC")
+    since = midnight(first)
 
     sold =
       from(pt in ProductTransaction,
@@ -218,29 +225,15 @@ defmodule ClothingStore.Transactions do
   def days_of_stock_left(0, _sold, _days), do: 0
   def days_of_stock_left(stock, sold, days), do: max(floor(stock * days / sold), 1)
 
-  def list_bestsellers(n) do
+  @doc """
+  The `n` products that sold the most units, as `{product, units}`, most first:
+  in `month` (any day of it), or ever when `nil`.
+  """
+  def list_bestsellers(n, month \\ nil) do
     Transaction
+    |> in_month(month)
     |> join(:inner, [t], pt in assoc(t, :products_transactions))
     |> join(:inner, [t, pt], p in assoc(pt, :product))
-    |> group_by([t, pt, p], p.id)
-    |> select([t, pt, p], {p, sum(pt.quantity)})
-    |> order_by([t, pt, p], desc: sum(pt.quantity))
-    |> limit(^n)
-    |> Repo.all()
-  end
-
-  def list_bestsellers_per_month(n, month) do
-    [year, month, _day] = String.split(month, "-")
-    start_date = Date.new!(String.to_integer(year), String.to_integer(month), 1)
-    end_date = Date.end_of_month(start_date)
-
-    start_datetime = DateTime.new!(start_date, ~T[00:00:00], "Etc/UTC")
-    end_datetime = DateTime.new!(end_date, ~T[23:59:59], "Etc/UTC")
-
-    Transaction
-    |> join(:inner, [t], pt in assoc(t, :products_transactions))
-    |> join(:inner, [t, pt], p in assoc(pt, :product))
-    |> where([t], t.inserted_at >= ^start_datetime and t.inserted_at <= ^end_datetime)
     |> group_by([t, pt, p], p.id)
     |> select([t, pt, p], {p, sum(pt.quantity)})
     |> order_by([t, pt, p], desc: sum(pt.quantity))
@@ -254,44 +247,27 @@ defmodule ClothingStore.Transactions do
   sales are included with zeros.
   """
   def monthly_sales(months \\ 12, today \\ Date.utc_today()) do
-    first = today |> Date.beginning_of_month() |> Date.shift(month: -(months - 1))
-    since = DateTime.new!(first, ~T[00:00:00], "Etc/UTC")
-
-    totals =
-      from(t in Transaction,
-        where: t.inserted_at >= ^since,
-        group_by: fragment("date_trunc('month', ?)", t.inserted_at),
-        select: {
-          fragment("date_trunc('month', ?)::date", t.inserted_at),
-          sum(t.total_price),
-          count(t.id)
-        }
-      )
-      |> Repo.all()
-      |> Map.new(fn {month, revenue, count} -> {month, {revenue, count}} end)
+    this_month = Date.beginning_of_month(today)
+    first = Date.shift(this_month, month: -(months - 1))
+    totals = month_totals([first, this_month])
 
     for offset <- 0..(months - 1) do
       month = Date.shift(first, month: offset)
-      {revenue, count} = Map.get(totals, month, {Decimal.new(0), 0})
-      %{month: month, revenue: revenue, count: count}
+      Map.merge(%{month: month, revenue: Decimal.new(0), count: 0}, Map.get(totals, month, %{}))
     end
   end
 
-  @doc "What discounts took off the list prices of the sales in `month` (its first day)."
+  @doc "What discounts took off the list prices of the sales in `month` (any day of it)."
   def discounts_given(%Date{} = month) do
+    {from, to} = month_range(month, month)
+
     from(pt in ProductTransaction,
       join: t in assoc(pt, :transaction),
+      where: t.inserted_at >= ^from and t.inserted_at < ^to,
       select: sum(fragment("(? - ?) * ?", pt.full_price, pt.unit_price, pt.quantity))
     )
-    |> in_month_of_transaction(month)
     |> Repo.one()
     |> Kernel.||(Decimal.new(0))
-  end
-
-  defp in_month_of_transaction(query, month) do
-    from = DateTime.new!(Date.beginning_of_month(month), ~T[00:00:00], "Etc/UTC")
-    to = DateTime.new!(month |> Date.end_of_month() |> Date.add(1), ~T[00:00:00], "Etc/UTC")
-    where(query, [_pt, t], t.inserted_at >= ^from and t.inserted_at < ^to)
   end
 
   @doc """

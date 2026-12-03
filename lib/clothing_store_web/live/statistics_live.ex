@@ -43,10 +43,8 @@ defmodule ClothingStoreWeb.StatisticsLive do
       discounts: Transactions.discounts_given(this_month),
       stock_alerts: Products.stock_alerts(),
       bestsellers: Transactions.list_bestsellers(3),
-      this_month_bestsellers:
-        Transactions.list_bestsellers_per_month(3, Date.to_string(this_month)),
-      last_month_bestsellers:
-        Transactions.list_bestsellers_per_month(3, Date.to_string(last_month))
+      this_month_bestsellers: Transactions.list_bestsellers(3, this_month),
+      last_month_bestsellers: Transactions.list_bestsellers(3, last_month)
     )
   end
 end

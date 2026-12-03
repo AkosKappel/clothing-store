@@ -39,6 +39,21 @@ defmodule ClothingStore.TransactionsTest do
     assert Decimal.equal?(shirts, 60)
   end
 
+  test "list_bestsellers/2 ranks products by units sold, ever or in one month" do
+    shirt = product_fixture()
+    shoe = product_fixture()
+    sale_fixture([{shirt, 2}, {shoe, 1}], ~U[2026-10-31 23:59:59Z])
+    sale_fixture([{shoe, 5}], ~U[2026-09-30 23:59:59Z])
+
+    assert [{%{id: shoe_id}, 6}, {%{id: shirt_id}, 2}] = Transactions.list_bestsellers(3)
+    assert {shoe_id, shirt_id} == {shoe.id, shirt.id}
+
+    assert [{%{id: ^shirt_id}, 2}, {%{id: ^shoe_id}, 1}] =
+             Transactions.list_bestsellers(3, ~D[2026-10-15])
+
+    assert [{%{id: ^shoe_id}, 5}] = Transactions.list_bestsellers(3, ~D[2026-09-01])
+  end
+
   test "Products.stock_alerts/0 counts sold-out and low products separately" do
     for stock <- [0, 0, 1, 5, 6, 40], do: product_fixture(%{stock: stock})
 

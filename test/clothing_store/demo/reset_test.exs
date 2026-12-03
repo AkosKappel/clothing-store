@@ -20,11 +20,11 @@ defmodule ClothingStore.Demo.ResetTest do
     assert Users.get_user_by_email(Demo.account().email)
 
     # a year of sales, including this month and last month
-    this_month = Date.utc_today() |> Date.beginning_of_month() |> Date.to_string()
-    last_month = Date.utc_today() |> Date.beginning_of_month() |> Date.add(-1) |> Date.to_string()
+    this_month = Date.utc_today()
+    last_month = this_month |> Date.beginning_of_month() |> Date.add(-1)
     assert Repo.aggregate(ClothingStore.Transactions.Transaction, :count) > 150
-    assert ClothingStore.Transactions.list_bestsellers_per_month(3, this_month) != []
-    assert ClothingStore.Transactions.list_bestsellers_per_month(3, last_month) != []
+    assert ClothingStore.Transactions.list_bestsellers(3, this_month) != []
+    assert ClothingStore.Transactions.list_bestsellers(3, last_month) != []
     assert_receive :demo_reset
   end
 
