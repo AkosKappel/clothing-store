@@ -31,7 +31,7 @@ msgstr ""
 msgid "%{month}: %{revenue} from %{sales}"
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:428
+#: lib/clothing_store_web/components/product_components.ex:429
 #, elixir-autogen, elixir-format
 msgid "%{stock} in stock"
 msgstr ""
@@ -355,7 +355,7 @@ msgstr ""
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:183
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:282
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:102
-#: lib/clothing_store_web/live/product_live/form.ex:268
+#: lib/clothing_store_web/live/product_live/form.ex:272
 #: lib/clothing_store_web/live/statistics_live.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "Category"
@@ -525,7 +525,7 @@ msgstr ""
 #: lib/clothing_store_web/components/product_components.ex:135
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:289
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:129
-#: lib/clothing_store_web/live/product_live/form.ex:272
+#: lib/clothing_store_web/live/product_live/form.ex:276
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr ""
@@ -880,7 +880,7 @@ msgstr ""
 msgid "Low stock"
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:427
+#: lib/clothing_store_web/components/product_components.ex:428
 #, elixir-autogen, elixir-format
 msgid "Low: %{stock} left"
 msgstr ""
@@ -1096,7 +1096,7 @@ msgstr ""
 msgid "Other"
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:426
+#: lib/clothing_store_web/components/product_components.ex:427
 #: lib/clothing_store_web/live/statistics_live.html.heex:62
 #, elixir-autogen, elixir-format
 msgid "Out of stock"
@@ -1139,7 +1139,7 @@ msgid "Percent off"
 msgstr ""
 
 #: lib/clothing_store_web/components/product_components.ex:144
-#: lib/clothing_store_web/live/product_live/form.ex:273
+#: lib/clothing_store_web/live/product_live/form.ex:277
 #, elixir-autogen, elixir-format
 msgid "Photo"
 msgstr ""
@@ -1174,7 +1174,7 @@ msgstr ""
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:192
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:251
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:30
-#: lib/clothing_store_web/live/product_live/form.ex:269
+#: lib/clothing_store_web/live/product_live/form.ex:273
 #, elixir-autogen, elixir-format
 msgid "Price"
 msgstr ""
@@ -1587,7 +1587,7 @@ msgstr ""
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:195
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:252
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:52
-#: lib/clothing_store_web/live/product_live/form.ex:270
+#: lib/clothing_store_web/live/product_live/form.ex:274
 #, elixir-autogen, elixir-format
 msgid "Stock"
 msgstr ""
@@ -1640,7 +1640,7 @@ msgstr ""
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:186
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:283
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:103
-#: lib/clothing_store_web/live/product_live/form.ex:271
+#: lib/clothing_store_web/live/product_live/form.ex:275
 #, elixir-autogen, elixir-format
 msgid "Tags"
 msgstr ""
@@ -1790,7 +1790,7 @@ msgid "This month (%{month})"
 msgstr ""
 
 #: lib/clothing_store_web/components/product_components.ex:127
-#: lib/clothing_store_web/live/product_live/form.ex:267
+#: lib/clothing_store_web/live/product_live/form.ex:271
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr ""
@@ -2057,7 +2057,7 @@ msgstr ""
 msgid "to open,"
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:392
+#: lib/clothing_store_web/components/product_components.ex:393
 #, elixir-autogen, elixir-format
 msgid "was"
 msgstr ""
@@ -2166,7 +2166,7 @@ msgstr[1] ""
 msgid "Changed: %{fields}."
 msgstr ""
 
-#: lib/clothing_store_web/live/product_live/form.ex:274
+#: lib/clothing_store_web/live/product_live/form.ex:278
 #, elixir-autogen, elixir-format
 msgid "Discount"
 msgstr ""
@@ -2191,13 +2191,13 @@ msgstr ""
 msgid "System metrics"
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:361
-#: lib/clothing_store_web/live/product_live/form.ex:227
+#: lib/clothing_store_web/components/product_components.ex:362
+#: lib/clothing_store_web/live/product_live/form.ex:229
 #, elixir-autogen, elixir-format
 msgid "Choose a JPEG, PNG or WebP image."
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:362
+#: lib/clothing_store_web/components/product_components.ex:363
 #, elixir-autogen, elixir-format
 msgid "Choose one photo."
 msgstr ""
@@ -2212,27 +2212,27 @@ msgstr ""
 msgid "Or upload a photo"
 msgstr ""
 
-#: lib/clothing_store_web/live/product_live/form.ex:231
+#: lib/clothing_store_web/live/product_live/form.ex:235
 #, elixir-autogen, elixir-format
 msgid "The demo has enough uploaded photos for today. Use a photo URL instead."
 msgstr ""
 
-#: lib/clothing_store_web/live/product_live/form.ex:233
+#: lib/clothing_store_web/live/product_live/form.ex:237
 #, elixir-autogen, elixir-format
 msgid "The photo couldn't be read as an image."
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:363
+#: lib/clothing_store_web/components/product_components.ex:364
 #, elixir-autogen, elixir-format
 msgid "The photo couldn't be uploaded."
 msgstr ""
 
-#: lib/clothing_store_web/live/product_live/form.ex:228
+#: lib/clothing_store_web/live/product_live/form.ex:232
 #, elixir-autogen, elixir-format
 msgid "The photo has too many pixels (at most 40 megapixels)."
 msgstr ""
 
-#: lib/clothing_store_web/components/product_components.ex:360
+#: lib/clothing_store_web/components/product_components.ex:361
 #, elixir-autogen, elixir-format
 msgid "The photo is larger than 8 MB."
 msgstr ""
