@@ -3,7 +3,7 @@
 # Enabled through COMPOSE_FILE in .env.
 services:
   tailscale:
-    image: tailscale/tailscale:v1.104.1
+    image: tailscale/tailscale:v1.104.7
     container_name: tagline-tailscale
     restart: unless-stopped
     logging:
