@@ -15,14 +15,13 @@ touching it. Operations live in the infra repository (`apps/tagline/`).
 ## First setup
 
 ```bash
-mkdir -p ~/deploy/tagline/tailscale ~/deploy/tagline/cloudflared
-cp deploy/compose.yaml deploy/compose.tailscale.yaml deploy/compose.cloudflare.yaml deploy/deploy.sh ~/deploy/tagline/
-cp deploy/tailscale/serve.json ~/deploy/tagline/tailscale/
+mkdir -p ~/deploy/tagline/cloudflared
+cp deploy/compose.yaml deploy/compose.cloudflare.yaml deploy/deploy.sh ~/deploy/tagline/
 cp deploy/.env.example ~/deploy/tagline/.env   # fill in the secrets, chmod 600
 ```
 
-Put the Tailscale auth key into `tailscale/ts.env` (`TS_AUTHKEY=...`, `chmod 600`), then
-`./deploy.sh`.
+Put the tunnel token into `cloudflared/tunnel.env` (see [Public address](#public-address)),
+then `./deploy.sh`.
 
 ## Deploy a new version
 
@@ -44,5 +43,3 @@ https://tagline.akoskappel.dev goes through a Cloudflare Tunnel: `compose.cloudf
 `cloudflared` connector that forwards every request to nginx. Its token goes into
 `cloudflared/tunnel.env` (`TUNNEL_TOKEN=...`, `chmod 600`; print it with
 `cloudflared tunnel token tagline` on a machine logged in to the `akoskappel.dev` zone).
-The Tailscale sidecar still serves the old `tagline.tailb52c43.ts.net` address, where nginx
-answers with a 301 to the new domain.

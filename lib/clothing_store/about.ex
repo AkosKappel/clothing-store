@@ -33,7 +33,7 @@ defmodule ClothingStore.About do
         items: [
           "Docker (mix release)",
           "nginx",
-          "Tailscale Funnel",
+          "Cloudflare Tunnel",
           "Bandit #{vsn(:bandit)} web server"
         ]
       }

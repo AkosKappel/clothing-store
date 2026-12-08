@@ -46,8 +46,7 @@ OPERATIONS.md
 docs/superpowers/
 .superpowers/
 
-# Tailscale sidecar secrets; config fetched by deploy.sh in a local test run
-ts.env
+# Cloudflare Tunnel token; config fetched by deploy.sh in a local test run
 cloudflared/tunnel.env
 deploy/config/
 
