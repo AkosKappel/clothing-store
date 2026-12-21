@@ -85,7 +85,7 @@ docker compose up -d --force-recreate nginx
 echo -n "Waiting for the app to be healthy"
 state=missing
 for _ in $(seq 1 90); do
-  state=$(docker inspect -f '{{.State.Health.Status}}' tagline-app 2>/dev/null || echo missing)
+  state=$(docker inspect -f '{{.State.Health.Status}}' tagline-prod-app 2>/dev/null || echo missing)
   [[ "$state" == healthy ]] && break
   echo -n .
   sleep 2

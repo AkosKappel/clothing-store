@@ -6,7 +6,7 @@ touching it. Operations live in the infra repository (`apps/tagline/`).
 
 | | Development (`~/projects/clothing-store`) | Production (`~/deploy/tagline`) |
 | --- | --- | --- |
-| Compose project | `clothing-store` (containers `tagline-dev-*`) | `tagline` (containers `tagline-*`) |
+| Compose project | `clothing-store` (containers `tagline-dev-*`) | `tagline` (containers `tagline-prod-*`) |
 | Image | `tagline-app:dev`, built locally | `ghcr.io/akoskappel/tagline` at `IMAGE_TAG`, built, scanned and published by CI |
 | Config (nginx, maintenance page, database role script) | `docker/` in the checkout | `config/`, fetched from GitHub at the deployed commit |
 | Ports | web `8081` (staging), database `5435` | `127.0.0.1:8083`, database without a host port |

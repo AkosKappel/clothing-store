@@ -4,7 +4,7 @@
 services:
   cloudflared:
     image: cloudflare/cloudflared:2026.11.2
-    container_name: tagline-cloudflared
+    container_name: tagline-prod-cloudflared
     restart: unless-stopped
     command: tunnel --no-autoupdate --url http://nginx:80 run
     logging:

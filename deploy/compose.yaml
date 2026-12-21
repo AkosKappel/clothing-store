@@ -13,7 +13,7 @@ x-logging: &logging
 services:
   db:
     image: postgres:19
-    container_name: tagline-db
+    container_name: tagline-prod-db
     restart: unless-stopped
     logging: *logging
     deploy:
@@ -43,7 +43,7 @@ services:
 
   app:
     image: ghcr.io/akoskappel/tagline:${IMAGE_TAG:?set IMAGE_TAG in .env}
-    container_name: tagline-app
+    container_name: tagline-prod-app
     restart: unless-stopped
     logging: *logging
     deploy:
@@ -104,7 +104,7 @@ services:
 
   nginx:
     image: nginx:1.31-alpine
-    container_name: tagline-nginx
+    container_name: tagline-prod-nginx
     restart: unless-stopped
     logging: *logging
     deploy:
