@@ -13,7 +13,10 @@ defmodule ClothingStoreWeb.ProductLive.Inventory do
 
   @impl true
   def mount(_params, _session, socket) do
-    if connected?(socket), do: Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+      Phoenix.PubSub.subscribe(ClothingStore.PubSub, "purchase_orders")
+    end
 
     {:ok, assign(socket, page_title: gettext("Inventory"))}
   end

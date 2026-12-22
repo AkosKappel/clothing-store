@@ -1,8 +1,9 @@
 defmodule ClothingStore.ActivityFeed.Event do
   @moduledoc """
-  Something that happened in the store. `kind` is one of `#{inspect(~w(created updated deleted restocked sale))}`;
+  Something that happened in the store. `kind` is one of `#{inspect(~w(created updated deleted restocked sale delivery))}`;
   `data` holds the details: `"changes"` (`%{field => [old, new]}`) for updates and
-  restocks, `"items"` (`[[title, quantity]]`) and `"total"` for sales.
+  restocks, `"items"` (`[[title, quantity]]`) and `"total"` for sales,
+  `"order_id"`, `"products"` and `"units"` for deliveries.
   """
   use Ecto.Schema
 

@@ -6,7 +6,7 @@ defmodule ClothingStoreWeb.ProductLive.Show do
   """
   use ClothingStoreWeb, :live_view
 
-  alias ClothingStore.{Products, Transactions}
+  alias ClothingStore.{Products, Purchasing, Transactions}
   alias ClothingStoreWeb.ProductHTML
 
   # sales window for the stock forecast
@@ -14,7 +14,10 @@ defmodule ClothingStoreWeb.ProductLive.Show do
 
   @impl true
   def mount(%{"id" => id}, _session, socket) do
-    if connected?(socket), do: Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+    if connected?(socket) do
+      Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+      Phoenix.PubSub.subscribe(ClothingStore.PubSub, "purchase_orders")
+    end
 
     {:ok, load(socket, Products.get_product!(id))}
   end
@@ -32,6 +35,9 @@ defmodule ClothingStoreWeb.ProductLive.Show do
 
   def handle_info({:product_updated, %{id: id}}, %{assigns: %{product: %{id: id}}} = socket),
     do: {:noreply, load(socket, Products.get_product!(id))}
+
+  def handle_info(:purchase_orders_changed, socket),
+    do: {:noreply, assign(socket, forecast(socket.assigns.product))}
 
   # other products, and the nightly reset (which reconnects every LiveView anyway)
   def handle_info(_event, socket), do: {:noreply, socket}
@@ -59,13 +65,15 @@ defmodule ClothingStoreWeb.ProductLive.Show do
   def forecast(product) do
     daily = Transactions.daily_units(product.id, @forecast_days)
     sold = daily |> Enum.map(&elem(&1, 1)) |> Enum.sum()
+    incoming = Map.get(Purchasing.incoming(), product.id, 0)
 
     %{
       forecast_days: @forecast_days,
       daily: daily,
       sold: sold,
       days_left: Transactions.days_of_stock_left(product.stock, sold, @forecast_days),
-      reorder: Transactions.reorder_quantity(product.stock, sold)
+      incoming: incoming,
+      reorder: Transactions.reorder_quantity(product.stock + incoming, sold)
     }
   end
 end

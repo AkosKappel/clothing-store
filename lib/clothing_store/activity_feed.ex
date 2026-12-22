@@ -1,7 +1,7 @@
 defmodule ClothingStore.ActivityFeed do
   @moduledoc """
   What happened in the store, newest first: products added, changed, deleted and
-  restocked, and sales. Every event is stored (the nightly reset clears them) and
+  restocked, deliveries and sales. Every event is stored (the nightly reset clears them) and
   broadcast on the "activity" topic as `{:activity, event}`.
   """
   import Ecto.Query
@@ -50,6 +50,18 @@ defmodule ClothingStore.ActivityFeed do
       data: %{
         "items" => Enum.map(sold, fn {product, quantity} -> [product.title, quantity] end),
         "total" => total
+      }
+    })
+  end
+
+  @doc "Records the delivery of a purchase order with these `quantities`, one per product."
+  def delivery_event(order, quantities) do
+    record(%Event{
+      kind: "delivery",
+      data: %{
+        "order_id" => order.id,
+        "products" => length(quantities),
+        "units" => Enum.sum(quantities)
       }
     })
   end

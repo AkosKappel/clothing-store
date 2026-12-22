@@ -52,7 +52,7 @@ const currentTheme = () =>
 const showTheme = theme => {
   const toggle = document.getElementById("theme-toggle")
   if (!toggle) return
-  // the labels come translated from the server (Layouts app template)
+  // the labels come translated from the server (Layouts.theme_toggle/1)
   const label = toggle.dataset[`label${theme[0].toUpperCase()}${theme.slice(1)}`]
   toggle.setAttribute("aria-label", label)
   toggle.title = label

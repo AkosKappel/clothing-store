@@ -84,12 +84,23 @@
           {gettext("No recent sales, so no run-out date.")}
         </span>
       </p>
+      <p :if={@incoming > 0} class="mt-1">
+        <.link
+          navigate={~p"/purchase_orders"}
+          class="font-medium hover:text-red-700 hover:underline"
+        >
+          {ngettext("1 unit is on the way.", "%{count} units are on the way.", @incoming)}
+        </.link>
+      </p>
       <p :if={@reorder > 0} class="mt-1 font-medium text-amber-800">
         {gettext(
           "Suggested reorder: %{reorder}, enough for another %{days} days like the last ones.",
           reorder: @reorder,
           days: @forecast_days
         )}
+        <.link navigate={~p"/purchase_orders/new"} class="text-red-700 hover:underline">
+          {gettext("Order new stock")}
+        </.link>
       </p>
       <.sparkline
         :if={@sold > 0}

@@ -141,6 +141,16 @@ defmodule ClothingStoreWeb.Helpers do
 
   def parse_month(_month), do: {nil, nil}
 
+  @doc "The `page` query param as a positive number; anything else is the first page."
+  def parse_page(page) when is_binary(page) do
+    case Integer.parse(page) do
+      {page, ""} when page >= 1 -> page
+      _ -> 1
+    end
+  end
+
+  def parse_page(_page), do: 1
+
   def current_path(assigns) do
     cond do
       # LiveViews, see ClothingStoreWeb.CurrentPath

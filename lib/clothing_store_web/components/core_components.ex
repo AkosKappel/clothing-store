@@ -220,7 +220,8 @@ defmodule ClothingStoreWeb.CoreComponents do
   attr :class, :any, default: nil
 
   attr :rest, :global,
-    include: ~w(disabled form name value href navigate patch method download commandfor command)
+    include:
+      ~w(target disabled form name value href navigate patch method download commandfor command)
 
   slot :inner_block, required: true
 

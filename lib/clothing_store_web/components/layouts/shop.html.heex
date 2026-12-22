@@ -1,0 +1,49 @@
+<% link_class =
+  "text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-red-600 aria-[current]:bg-gray-100 aria-[current]:text-gray-900" %>
+<header class="border-b border-gray-200 bg-surface">
+  <a
+    href="#main"
+    class="sr-only z-50 rounded-md bg-surface px-4 py-2 font-semibold text-gray-900 shadow-lg focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus-visible:outline-2 focus-visible:outline-red-600"
+  >
+    {gettext("Skip to content")}
+  </a>
+  <nav
+    class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4 sm:px-6 lg:px-8"
+    aria-label={gettext("Main")}
+  >
+    <.link
+      navigate={~p"/shop"}
+      class="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-red-600"
+    >
+      <img src={~p"/images/logo.svg"} width="36" height="36" alt="" />
+      <span class="font-display text-xl font-bold whitespace-nowrap text-red-700 italic sm:text-2xl">
+        Modern Fashion Store
+      </span>
+    </.link>
+    <div class="flex items-center gap-2">
+      <.language_links link_class={link_class} />
+      <.theme_toggle class="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-red-600 [&>span:last-child]:sr-only" />
+      <.button
+        href={if assigns[:current_user], do: ~p"/", else: ~p"/users/log_in"}
+        variant="secondary"
+        size="sm"
+        icon="hero-squares-2x2"
+      >
+        {gettext("Manage the shop")}
+      </.button>
+    </div>
+  </nav>
+</header>
+
+<main
+  id="main"
+  tabindex="-1"
+  class="min-h-[70vh] px-4 py-8 focus:outline-none sm:px-6 lg:px-8 lg:py-10"
+>
+  <div class="mx-auto max-w-7xl">
+    <.flash_group flash={@flash} />
+    {@inner_content}
+  </div>
+</main>
+
+<.site_footer />

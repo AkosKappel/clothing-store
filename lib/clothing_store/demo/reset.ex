@@ -24,7 +24,7 @@ defmodule ClothingStore.Demo.Reset do
       Repo.transaction(
         fn ->
           Repo.query!("""
-          TRUNCATE activity_events, product_versions, products_transactions, transactions, products, users_tokens, users
+          TRUNCATE activity_events, product_versions, purchase_order_items, purchase_orders, products_transactions, transactions, products, users_tokens, users
           RESTART IDENTITY CASCADE
           """)
 

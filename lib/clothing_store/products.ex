@@ -221,6 +221,14 @@ defmodule ClothingStore.Products do
     end
   end
 
+  @doc "An id from a URL or form as `{:ok, id}`, or `:error` when no row could have it."
+  def cast_id(id) do
+    case Ecto.Type.cast(:id, id) do
+      {:ok, id} when id in 1..@max_id -> {:ok, id}
+      _ -> :error
+    end
+  end
+
   @doc "Like `get_product!/1`, but `nil` when there is no such product (or the id is not one)."
   def get_product(id) do
     get_product!(id)
@@ -444,6 +452,55 @@ defmodule ClothingStore.Products do
   end
 
   @doc """
+  Adds a delivery of `quantity` units to a product's stock, up to the largest stock
+  a product may have. With sizes, each unit goes to the size with the least stock.
+  Runs inside the caller's transaction; pages hear about it from `broadcast_received/1`
+  once that has committed. A deleted product counts too, as its delete can be undone.
+  """
+  def receive_stock(product_id, quantity) do
+    product = Repo.one!(from(p in Product, where: p.id == ^product_id, lock: "FOR UPDATE"))
+
+    variants =
+      Repo.all(from(v in Variant, where: v.product_id == ^product_id, lock: "FOR UPDATE"))
+
+    quantity = quantity |> min(Product.max_amount() - product.stock) |> max(0)
+
+    for {id, units} <- share_out(variants, quantity),
+        do: Repo.update_all(from(v in Variant, where: v.id == ^id), inc: [stock: units])
+
+    {1, [received]} =
+      Repo.update_all(from(p in Product, where: p.id == ^product_id, select: p),
+        inc: [stock: quantity, lock_version: 1],
+        set: [updated_at: DateTime.utc_now(:second)]
+      )
+
+    log_version(received, "restocked", ActivityFeed.changes(product, received))
+    received
+  end
+
+  # how many of `quantity` units each variant gets, as %{id => units}
+  defp share_out([], _quantity), do: %{}
+
+  defp share_out(variants, quantity) do
+    levels = Map.new(variants, &{&1.id, &1.stock})
+
+    1..quantity//1
+    |> Enum.reduce(levels, fn _unit, levels ->
+      {id, _stock} = Enum.min_by(levels, fn {id, stock} -> {stock, id} end)
+      Map.update!(levels, id, &(&1 + 1))
+    end)
+    |> Map.new(fn {id, stock} -> {id, stock - levels[id]} end)
+  end
+
+  @doc "Tells open pages about the new stock of delivered products."
+  def broadcast_received(products) do
+    for %Product{deleted_at: nil} = product <- products,
+        do: notify_subscribers({:ok, product}, :product_updated)
+
+    :ok
+  end
+
+  @doc """
   Deletes a product.
 
   ## Examples
@@ -547,20 +604,23 @@ defmodule ClothingStore.Products do
 
     ActivityFeed.product_event(kind, product, changes)
 
-    if kind != "deleted" and (kind != "updated" or changes != %{}) do
-      Repo.insert!(%Version{
-        product_id: product.id,
-        action: kind,
-        snapshot:
-          product |> Map.take(@snapshot_fields) |> Map.new(fn {k, v} -> {to_string(k), v} end),
-        changes: changes
-      })
-    end
+    if kind != "deleted" and (kind != "updated" or changes != %{}),
+      do: log_version(product, kind, changes)
 
     result
   end
 
   defp log_event(error, _kind, _before), do: error
+
+  defp log_version(product, action, changes) do
+    Repo.insert!(%Version{
+      product_id: product.id,
+      action: action,
+      snapshot:
+        product |> Map.take(@snapshot_fields) |> Map.new(fn {k, v} -> {to_string(k), v} end),
+      changes: changes
+    })
+  end
 
   defp notify_subscribers({:ok, product}, event) do
     Phoenix.PubSub.broadcast(ClothingStore.PubSub, "products", {event, product})

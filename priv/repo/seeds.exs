@@ -198,6 +198,31 @@ Repo.insert_all(
   end
 )
 
+# Purchase orders: one delivered last week and one on the way, for what sells fastest
+suggested =
+  ClothingStore.Purchasing.suggestions()
+  |> Enum.filter(&(&1.suggested > 0))
+  |> Enum.take(6)
+
+for {rows, status, days_ago} <- [
+      {Enum.drop(suggested, 3), "received", 9},
+      {Enum.take(suggested, 3), "ordered", 1}
+    ],
+    rows != [] do
+  at = DateTime.add(now, -days_ago, :day)
+
+  Repo.insert!(%ClothingStore.Purchasing.Order{
+    status: status,
+    closed_at: if(status == "received", do: DateTime.add(at, 2, :day)),
+    inserted_at: at,
+    updated_at: at,
+    items:
+      for %{product: product, suggested: quantity} <- rows do
+        %ClothingStore.Purchasing.OrderItem{product_id: product.id, quantity: quantity}
+      end
+  })
+end
+
 # Demo account (ADMIN_EMAIL / ADMIN_PASSWORD), used by "Try the demo"
 %{email: email, password: password} = ClothingStore.Demo.account()
 {:ok, user} = Users.register_user(%{email: email, password: password})

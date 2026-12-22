@@ -58,14 +58,4 @@ defmodule ClothingStoreWeb.TransactionsLive do
       month_totals: Transactions.month_totals(months)
     )
   end
-
-  # a positive page number; anything else is the first page
-  defp parse_page(page) when is_binary(page) do
-    case Integer.parse(page) do
-      {page, ""} when page >= 1 -> page
-      _ -> 1
-    end
-  end
-
-  defp parse_page(_page), do: 1
 end

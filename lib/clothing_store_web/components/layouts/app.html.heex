@@ -15,7 +15,7 @@
       class="flex items-center gap-2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
     >
       <img src={~p"/images/logo.svg"} width="40" height="40" alt="" />
-      <span class="font-display text-xl font-bold whitespace-nowrap text-red-400 italic sm:text-2xl lg:text-xl 2xl:text-2xl">
+      <span class="font-display text-xl font-bold whitespace-nowrap text-red-400 italic sm:text-2xl lg:text-xl lg:max-xl:sr-only">
         Modern Fashion Store
       </span>
     </.link>
@@ -46,6 +46,9 @@
         <.nav_link href={~p"/transactions"} current_path={current_path} icon="hero-banknotes">{gettext(
           "Transactions"
         )}</.nav_link>
+        <.nav_link href={~p"/purchase_orders"} current_path={current_path} icon="hero-truck">{gettext(
+          "Orders"
+        )}</.nav_link>
         <.nav_link href={~p"/statistics"} current_path={current_path} icon="hero-chart-bar">{gettext(
           "Statistics"
         )}</.nav_link>
@@ -58,45 +61,25 @@
           {gettext("System metrics")}
         </.nav_link>
       <% end %>
-      <.nav_link href={~p"/about"} current_path={current_path} icon="hero-information-circle">{gettext(
-        "About"
-      )}</.nav_link>
+      <.nav_link
+        :if={!assigns[:current_user]}
+        href={~p"/shop"}
+        current_path={current_path}
+        icon="hero-shopping-bag"
+      >
+        {gettext("Shop")}
+      </.nav_link>
+      <.nav_link
+        :if={!assigns[:current_user]}
+        href={~p"/about"}
+        current_path={current_path}
+        icon="hero-information-circle"
+      >{gettext("About")}</.nav_link>
       <li>
-        <button
-          id="theme-toggle"
-          type="button"
-          class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-ink-200 hover:bg-ink-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          aria-label={gettext("Theme: follows the system")}
-          title={gettext("Theme: follows the system")}
-          data-label-system={gettext("Theme: follows the system")}
-          data-label-light={gettext("Theme: light")}
-          data-label-dark={gettext("Theme: dark")}
-        >
-          <.icon name="hero-computer-desktop" class="size-5 opacity-80" data-theme-icon="system" />
-          <.icon name="hero-sun" class="hidden size-5 opacity-80" data-theme-icon="light" />
-          <.icon name="hero-moon" class="hidden size-5 opacity-80" data-theme-icon="dark" />
-          <span class="lg:sr-only">{gettext("Theme")}</span>
-        </button>
+        <.theme_toggle class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-ink-200 hover:bg-ink-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
       </li>
       <li class="px-3 py-2 lg:px-1">
-        <div
-          id="language"
-          class="flex items-center gap-1"
-          role="group"
-          aria-label={gettext("Language")}
-        >
-          <a
-            :for={{locale, name} <- [{"en", "English"}, {"de", "Deutsch"}, {"sk", "Slovenčina"}]}
-            href={"?locale=#{locale}"}
-            hreflang={locale}
-            lang={locale}
-            title={name}
-            aria-current={locale == Gettext.get_locale(ClothingStoreWeb.Gettext) && "true"}
-            class="rounded-md px-1.5 py-0.5 text-xs font-semibold text-ink-300 uppercase hover:bg-ink-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white aria-[current]:bg-ink-700 aria-[current]:text-white"
-          >
-            {locale}
-          </a>
-        </div>
+        <.language_links link_class="text-ink-300 hover:bg-ink-700 hover:text-white focus-visible:outline-white aria-[current]:bg-ink-700 aria-[current]:text-white" />
       </li>
       <li>
         <button

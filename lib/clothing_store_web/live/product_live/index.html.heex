@@ -14,6 +14,9 @@
     </span>
   </:subtitle>
   <:actions>
+    <.button href={~p"/shop"} target="_blank" variant="secondary" icon="hero-shopping-bag">
+      {gettext("Open the shop")}
+    </.button>
     <.button navigate={~p"/products/new"} icon="hero-plus" data-shortcut="n" aria-keyshortcuts="n">
       {gettext("New product")}
       <kbd class="ml-1 hidden rounded-sm bg-black/20 px-1.5 font-sans text-xs sm:inline">N</kbd>

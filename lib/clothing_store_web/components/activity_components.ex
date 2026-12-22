@@ -46,6 +46,19 @@ defmodule ClothingStoreWeb.ActivityComponents do
     """
   end
 
+  defp event_text(%{event: %{kind: "delivery"}} = assigns) do
+    ~H"""
+    <.link navigate={~p"/purchase_orders"} class="font-medium hover:text-red-700 hover:underline">
+      {gettext("Order #%{id}", id: @event.data["order_id"])}
+    </.link>
+    {gettext("was delivered:")} {ngettext("1 unit", "%{count} units", @event.data["units"])}, {ngettext(
+      "1 product",
+      "%{count} products",
+      @event.data["products"]
+    )}
+    """
+  end
+
   defp event_text(%{event: %{kind: "created"}} = assigns) do
     ~H"""
     {gettext("New product:")} <.product_link event={@event} />
@@ -137,6 +150,7 @@ defmodule ClothingStoreWeb.ActivityComponents do
   defp kind_icon("deleted"), do: "hero-trash-mini"
   defp kind_icon("restored"), do: "hero-arrow-uturn-left-mini"
   defp kind_icon("restocked"), do: "hero-arrow-up-tray-mini"
+  defp kind_icon("delivery"), do: "hero-truck-mini"
   defp kind_icon("sale"), do: "hero-shopping-bag-mini"
   defp kind_icon(_updated), do: "hero-pencil-mini"
 

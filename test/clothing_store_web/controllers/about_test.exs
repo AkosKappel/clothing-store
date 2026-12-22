@@ -79,7 +79,9 @@ defmodule ClothingStoreWeb.AboutTest do
       assert header =~ "Transactions"
       assert header =~ "Statistics"
       assert header =~ "Log out"
-      assert header =~ ~s(href="/about")
+      # with the dashboard nav, About is in the footer
+      refute header =~ ~s(href="/about")
+      assert html =~ ~s(href="/about")
       refute header =~ ~s(href="/users/log_in")
     end
   end

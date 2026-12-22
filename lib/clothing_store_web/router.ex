@@ -67,6 +67,8 @@ defmodule ClothingStoreWeb.Router do
       live "/products", ProductLive.Inventory, :index
       live "/products/:id", ProductLive.Show, :show
       live "/transactions", TransactionsLive, :index
+      live "/purchase_orders", PurchaseOrderLive.Index, :index
+      live "/purchase_orders/new", PurchaseOrderLive.New, :new
       live "/statistics", StatisticsLive, :index
       live "/activity", ActivityLive, :index
       live "/users/settings", UserSettingsLive, :edit
@@ -81,6 +83,10 @@ defmodule ClothingStoreWeb.Router do
     get "/products/:id/label", ProductController, :label
     post "/products/:id/restore", ProductController, :restore
     post "/products/:id/versions/:version_id/revert", ProductController, :revert
+
+    post "/purchase_orders", PurchaseOrderController, :create
+    post "/purchase_orders/:id/receive", PurchaseOrderController, :receive
+    post "/purchase_orders/:id/cancel", PurchaseOrderController, :cancel
   end
 
   scope "/", ClothingStoreWeb do
@@ -134,6 +140,13 @@ defmodule ClothingStoreWeb.Router do
     get "/privacy", PageController, :privacy
     get "/terms", PageController, :terms
     delete "/users/log_out", UserSessionController, :delete
+
+    live_session :shop,
+      layout: {ClothingStoreWeb.Layouts, :shop},
+      on_mount: [{ClothingStoreWeb.UserAuth, :mount_current_user}] do
+      live "/shop", ShopLive.Index, :index
+      live "/shop/:id", ShopLive.Show, :show
+    end
 
     live_session :current_user,
       on_mount: [{ClothingStoreWeb.UserAuth, :mount_current_user}] do

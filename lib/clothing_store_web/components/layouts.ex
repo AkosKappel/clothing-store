@@ -35,10 +35,62 @@ defmodule ClothingStoreWeb.Layouts do
           )
         ]}
       >
-        <.icon name={@icon} class="size-5 opacity-80 lg:max-xl:hidden" />
+        <.icon name={@icon} class="size-5 opacity-80 lg:hidden" />
         {render_slot(@inner_block)}
       </.link>
     </li>
+    """
+  end
+
+  @doc "The button that cycles the theme: system, light, dark. `app.js` drives it."
+  attr :class, :string, required: true
+
+  def theme_toggle(assigns) do
+    ~H"""
+    <button
+      id="theme-toggle"
+      type="button"
+      class={@class}
+      aria-label={gettext("Theme: follows the system")}
+      title={gettext("Theme: follows the system")}
+      data-label-system={gettext("Theme: follows the system")}
+      data-label-light={gettext("Theme: light")}
+      data-label-dark={gettext("Theme: dark")}
+    >
+      <.icon name="hero-computer-desktop" class="size-5 opacity-80" data-theme-icon="system" />
+      <.icon name="hero-sun" class="hidden size-5 opacity-80" data-theme-icon="light" />
+      <.icon name="hero-moon" class="hidden size-5 opacity-80" data-theme-icon="dark" />
+      <span class="lg:sr-only">{gettext("Theme")}</span>
+    </button>
+    """
+  end
+
+  @doc "Links to the same page in each language."
+  attr :link_class, :string, required: true, doc: "the colours of the links"
+
+  def language_links(assigns) do
+    ~H"""
+    <div
+      id="language"
+      class="flex items-center gap-1"
+      role="group"
+      aria-label={gettext("Language")}
+    >
+      <a
+        :for={{locale, name} <- [{"en", "English"}, {"de", "Deutsch"}, {"sk", "Slovenčina"}]}
+        href={"?locale=#{locale}"}
+        hreflang={locale}
+        lang={locale}
+        title={name}
+        aria-current={locale == Gettext.get_locale(ClothingStoreWeb.Gettext) && "true"}
+        class={[
+          "rounded-md px-1.5 py-0.5 text-xs font-semibold uppercase focus-visible:outline-2 focus-visible:outline-offset-2",
+          @link_class
+        ]}
+      >
+        {locale}
+      </a>
+    </div>
     """
   end
 
@@ -97,7 +149,8 @@ defmodule ClothingStoreWeb.Layouts do
                 {"hero-pencil-square", gettext("Add, edit and delete products")},
                 {"hero-funnel", gettext("Filter the inventory by category, price, stock and tags")},
                 {"hero-bolt",
-                 gettext("Open the dashboard in a second tab and watch changes appear live")},
+                 gettext("Open the shop in a second window and watch your edits appear there live")},
+                {"hero-truck", gettext("Order new stock and book the delivery")},
                 {"hero-chart-bar", gettext("Check the transactions and the bestsellers")}
               ]
             }
@@ -144,10 +197,13 @@ defmodule ClothingStoreWeb.Layouts do
         {gettext("Low stock"), ~p"/products?low_stock=true&sort=stock_asc",
          "hero-exclamation-triangle"},
         {gettext("Transactions"), ~p"/transactions", "hero-banknotes"},
+        {gettext("Purchase orders"), ~p"/purchase_orders", "hero-truck"},
+        {gettext("Order new stock"), ~p"/purchase_orders/new", "hero-clipboard-document-list"},
         {gettext("Statistics"), ~p"/statistics", "hero-chart-bar"},
         {gettext("Activity"), ~p"/activity", "hero-bolt"},
         {gettext("System status"), ~p"/system", "hero-cpu-chip"},
         {gettext("Settings"), ~p"/users/settings", "hero-cog-6-tooth"},
+        {gettext("Shop"), ~p"/shop", "hero-shopping-bag"},
         {gettext("About"), ~p"/about", "hero-information-circle"}
       ])
 
@@ -260,6 +316,11 @@ defmodule ClothingStoreWeb.Layouts do
               </button>
             </li>
             <li>
+              <.link href={~p"/shop"} class="hover:text-white hover:underline">
+                {gettext("Shop")}
+              </.link>
+            </li>
+            <li>
               <.link href={~p"/system"} class="hover:text-white hover:underline">
                 {gettext("System status")}
               </.link>
@@ -332,6 +393,9 @@ defmodule ClothingStoreWeb.Layouts do
         "A Phoenix LiveView manager dashboard for a clothing store: inventory, sales statistics and live updates. A portfolio demo with sample data."
       )
   end
+
+  @doc "Whether this is a page of the storefront, where the dashboard's welcome would be in the way."
+  def shop?(conn), do: match?(["shop" | _], conn.path_info)
 
   defp active?("/", current_path), do: current_path == "/"
   defp active?(href, current_path), do: String.starts_with?(current_path, href)

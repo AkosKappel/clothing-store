@@ -211,6 +211,20 @@ defmodule ClothingStore.Transactions do
         do: {date, Map.get(sold, date, 0)}
   end
 
+  @doc "Units sold per product id over the last `days` UTC days, today included."
+  def units_sold(days) do
+    since = midnight(Date.add(Date.utc_today(), -(days - 1)))
+
+    from(pt in ProductTransaction,
+      join: t in assoc(pt, :transaction),
+      where: t.inserted_at >= ^since,
+      group_by: pt.product_id,
+      select: {pt.product_id, sum(pt.quantity)}
+    )
+    |> Repo.all()
+    |> Map.new()
+  end
+
   @doc """
   How many to reorder so the stock covers another `days` like the last ones
   (`sold` units in that time): 0 when the stock already does.

@@ -34,7 +34,7 @@
   </head>
   <body class="bg-gray-50 text-gray-900 antialiased">
     <.welcome_dialog
-      open_on_load={!@conn.cookies["welcome_seen"]}
+      open_on_load={!@conn.cookies["welcome_seen"] && !shop?(@conn)}
       logged_in={@conn.assigns[:current_user] != nil}
     />
     <.command_palette :if={@conn.assigns[:current_user]} />
