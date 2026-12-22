@@ -109,4 +109,31 @@ defmodule ClothingStoreWeb.MalformedParamsTest do
     assert %{id: id} = redirected_params(conn)
     assert ClothingStore.Products.get_product!(id).tags == []
   end
+
+  test "a product param that isn't a map is a 400", %{conn: conn} do
+    product = product_fixture()
+    assert_error_sent 400, fn -> post(conn, ~p"/products", product: "x") end
+    assert_error_sent 400, fn -> put(conn, ~p"/products/#{product}", product: "x") end
+  end
+
+  test "an impossible lock_version counts as none", %{conn: conn} do
+    product = product_fixture()
+
+    conn =
+      put(conn, ~p"/products/#{product}",
+        product: %{title: "Renamed", lock_version: "99999999999"}
+      )
+
+    assert redirected_to(conn) == ~p"/products/#{product}"
+  end
+
+  test "a log in without a usable e-mail and password is a 400" do
+    for params <- [
+          %{},
+          %{user: "x"},
+          %{user: %{email: "a@b.c"}},
+          %{user: %{email: %{a: "b"}, password: "x"}}
+        ],
+        do: assert_error_sent(400, fn -> post(build_conn(), ~p"/users/log_in", params) end)
+  end
 end

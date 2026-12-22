@@ -18,13 +18,12 @@ defmodule ClothingStoreWeb.UserSessionController do
     create(conn, params, gettext("Welcome back!"))
   end
 
-  defp create(conn, %{"user" => user_params}, info) do
-    %{"email" => email, "password" => password} = user_params
-
+  defp create(conn, %{"user" => %{"email" => email, "password" => password}} = params, info)
+       when is_binary(email) and is_binary(password) do
     if user = Users.get_user_by_email_and_password(email, password) do
       conn
       |> put_flash(:info, info)
-      |> UserAuth.log_in_user(user, user_params)
+      |> UserAuth.log_in_user(user, params["user"])
     else
       # In order to prevent user enumeration attacks, don't disclose whether the email is registered.
       conn
@@ -33,6 +32,8 @@ defmodule ClothingStoreWeb.UserSessionController do
       |> redirect(to: ~p"/users/log_in")
     end
   end
+
+  defp create(_conn, _params, _info), do: raise(Plug.BadRequestError)
 
   @doc "Logs in as the shared demo account without its password ever reaching the browser."
   def demo(conn, _params) do

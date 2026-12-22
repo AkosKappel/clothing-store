@@ -19,7 +19,7 @@ defmodule ClothingStoreWeb.ProductController do
     )
   end
 
-  def create(conn, %{"product" => product_params}) do
+  def create(conn, %{"product" => product_params}) when is_non_struct_map(product_params) do
     tags = Products.parse_tags(product_params["tags"])
     product_params = Map.put(product_params, "tags", tags)
 
@@ -34,7 +34,8 @@ defmodule ClothingStoreWeb.ProductController do
     end
   end
 
-  def update(conn, %{"id" => id, "product" => product_params}) do
+  def update(conn, %{"id" => id, "product" => product_params})
+      when is_non_struct_map(product_params) do
     product = Products.get_product!(id)
 
     tags = Products.parse_tags(product_params["tags"])
@@ -56,10 +57,13 @@ defmodule ClothingStoreWeb.ProductController do
     end
   end
 
+  # what the lock_version column holds
+  @max_version 2_147_483_647
+
   # the version the form was opened on; without one (an old form), the current one
   defp edited_version(product, params) do
     case Ecto.Type.cast(:integer, params["lock_version"]) do
-      {:ok, version} when is_integer(version) -> %{product | lock_version: version}
+      {:ok, version} when version in 1..@max_version -> %{product | lock_version: version}
       _ -> product
     end
   end
