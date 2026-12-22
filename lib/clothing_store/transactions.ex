@@ -43,8 +43,11 @@ defmodule ClothingStore.Transactions do
     now = DateTime.utc_now(:second)
 
     Repo.transaction(fn ->
+      # in id order, as deliveries lock them, so the two can't lock each other out
       sold =
-        Enum.map(items, fn {product, quantity} ->
+        items
+        |> Enum.sort_by(fn {product, _quantity} -> product.id end)
+        |> Enum.map(fn {product, quantity} ->
           {take_stock(product, quantity, now), quantity}
         end)
 

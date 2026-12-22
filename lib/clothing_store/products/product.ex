@@ -94,7 +94,10 @@ defmodule ClothingStore.Products.Product do
 
     if variants == [],
       do: changeset,
-      else: put_change(changeset, :stock, variants |> Enum.map(&(&1.stock || 0)) |> Enum.sum())
+      else:
+        changeset
+        |> put_change(:stock, variants |> Enum.map(&(&1.stock || 0)) |> Enum.sum())
+        |> validate_number(:stock, less_than_or_equal_to: @max_amount)
   end
 
   # a discount needs all three fields, and the end can't come before the start

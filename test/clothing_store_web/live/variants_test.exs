@@ -58,6 +58,21 @@ defmodule ClothingStoreWeb.VariantsTest do
     assert Enum.find(product.variants, &(&1.size == "M")).stock == 10
   end
 
+  test "the total of the sizes has the same limit as any stock" do
+    product = with_sizes([{"S", 50_000}, {"M", 49_995}])
+
+    assert {:error, changeset} =
+             Products.update_product(product, %{
+               variants: [%{size: "S", stock: 60_000}, %{size: "M", stock: 60_000}]
+             })
+
+    assert %{stock: ["must be less than or equal to 100000"]} =
+             ClothingStore.DataCase.errors_on(changeset)
+
+    assert {:ok, %{stock: 100_000}} = Products.restock_product(product)
+    assert [50_000, 50_000] = Enum.map(Products.get_product!(product.id).variants, & &1.stock)
+  end
+
   test "the form adds and removes sizes, and the page lists them", %{conn: conn} do
     product = with_sizes([{"S", 2}])
     {:ok, lv, _html} = live(conn, ~p"/products/#{product}/edit")

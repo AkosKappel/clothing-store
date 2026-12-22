@@ -333,50 +333,34 @@ defmodule ClothingStore.Products do
 
   @doc """
   Adds #{@restock_amount} to a product's stock, capped at the largest stock a product may have;
-  with variants, to the variant with the least stock. The increments run in the database,
-  so two restocks at once both count.
+  with variants, to the variant with the least stock. The product is locked first, as sales,
+  deliveries and edits do, so two restocks at once both count and none can deadlock.
   """
   def restock_product(%Product{id: id} = product) do
-    max = Product.max_amount()
-
     Repo.transaction(fn ->
-      variant_restocked? =
-        Repo.update_all(
-          from(v in Variant,
-            where:
-              v.id ==
-                subquery(
-                  from(v in Variant,
-                    where: v.product_id == ^id,
-                    order_by: [asc: v.stock, asc: v.id],
-                    limit: 1,
-                    select: v.id
-                  )
-                )
-          ),
-          inc: [stock: @restock_amount]
+      current =
+        Repo.one(from(p in active(), where: p.id == ^id, lock: "FOR UPDATE")) ||
+          Repo.rollback(:not_found)
+
+      amount = @restock_amount |> min(Product.max_amount() - current.stock) |> max(0)
+
+      emptiest =
+        from(v in Variant,
+          where: v.product_id == ^id,
+          order_by: [asc: v.stock, asc: v.id],
+          limit: 1,
+          select: v.id
         )
-        |> elem(0) == 1
 
-      new_stock =
-        if variant_restocked?,
-          do:
-            dynamic(
-              [p],
-              fragment("(SELECT sum(stock) FROM product_variants WHERE product_id = ?)", p.id)
-            ),
-          else: dynamic([p], fragment("LEAST(? + ?, ?)", p.stock, ^@restock_amount, ^max))
+      Repo.update_all(from(v in Variant, where: v.id == subquery(emptiest)), inc: [stock: amount])
 
-      from(p in active(),
-        where: p.id == ^id,
-        select: p,
-        update: [set: [stock: ^new_stock], inc: [lock_version: 1]]
-      )
-      |> Repo.update_all(set: [updated_at: DateTime.utc_now(:second)])
-      |> case do
-        {1, [restocked]} -> restocked
-        {0, []} -> Repo.rollback(:not_found)
-      end
+      {1, [restocked]} =
+        Repo.update_all(from(p in Product, where: p.id == ^id, select: p),
+          inc: [stock: amount, lock_version: 1],
+          set: [updated_at: DateTime.utc_now(:second)]
+        )
+
+      restocked
     end)
     |> case do
       {:ok, restocked} ->
