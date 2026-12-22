@@ -53,6 +53,20 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
     assert %{stock: 5, title: "Wool shirt"} = Products.get_product!(product.id)
   end
 
+  test "a new stock for a product with sizes is refused, not ignored" do
+    product = product_fixture(variants: [%{size: "S", stock: 2}, %{size: "M", stock: 3}])
+    row = %{"id" => to_string(product.id), "title" => "Linen shirt"}
+
+    assert {:error, [{2, "stock is the total" <> _}]} =
+             Products.Import.import_products([Map.put(row, "stock", "9")])
+
+    # an unchanged or empty stock is fine
+    for stock <- ["5", ""] do
+      assert {:ok, %{updated: 1}} =
+               Products.Import.import_products([Map.put(row, "stock", stock)])
+    end
+  end
+
   test "one invalid row imports nothing and names the line" do
     csv = "title,category,price,stock\nGood,Shirts,10,1\nBad,Shirts,-5,1\n"
 

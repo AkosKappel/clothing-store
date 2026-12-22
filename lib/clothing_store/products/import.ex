@@ -11,6 +11,8 @@ defmodule ClothingStore.Products.Import do
   @defaults %{"description" => "Imported product.", "photo" => "/images/logo.svg"}
   @fields ~w(title category price stock tags description photo)
 
+  @sizes_message "stock is the total of this product's sizes: leave it empty here and change the sizes on the product's form"
+
   @doc "The most rows one import may have."
   def max_rows, do: @max_rows
 
@@ -63,18 +65,26 @@ defmodule ClothingStore.Products.Import do
       |> Map.update("tags", nil, &Products.parse_tags/1)
       |> Map.reject(fn {_key, value} -> is_nil(value) end)
 
+    product = Products.get_product(row["id"])
+
     {action, changeset} =
-      case Products.get_product(row["id"]) do
+      case product do
         nil -> {:create, Product.changeset(%Product{}, Map.merge(@defaults, attrs))}
         product -> {{:update, product.id}, Product.changeset(product, attrs)}
       end
 
     cond do
       not changeset.valid? -> {:error, changeset_message(changeset)}
+      product && sizes_stock_changed?(product, attrs["stock"]) -> {:error, @sizes_message}
       action == :create -> {:create, Map.merge(@defaults, attrs)}
       true -> {action, attrs}
     end
   end
+
+  # the stock of a product with sizes is their total, so another number would be ignored
+  defp sizes_stock_changed?(%Product{variants: []}, _stock), do: false
+  defp sizes_stock_changed?(_product, nil), do: false
+  defp sizes_stock_changed?(product, stock), do: String.trim(stock) != to_string(product.stock)
 
   defp changeset_message(changeset) do
     changeset
