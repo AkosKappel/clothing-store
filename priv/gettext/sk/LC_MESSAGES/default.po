@@ -29,7 +29,7 @@ msgstr "%{field} zmenené"
 #: lib/clothing_store_web/components/sales_components.ex:38
 #, elixir-autogen, elixir-format
 msgid "%{month}: %{revenue} from %{sales}"
-msgstr "%{month}: %{revenue} z %{sales}"
+msgstr "%{month}: %{revenue}, %{sales}"
 
 #: lib/clothing_store_web/components/product_components.ex:429
 #, elixir-autogen, elixir-format
@@ -152,7 +152,7 @@ msgstr[2] "%{count} návštevníkov online"
 #: lib/clothing_store_web/components/layouts.ex:392
 #, elixir-autogen, elixir-format
 msgid "A Phoenix LiveView manager dashboard for a clothing store: inventory, sales statistics and live updates. A portfolio demo with sample data."
-msgstr "Manažérsky dashboard v Phoenix LiveView pre obchod s oblečením: inventár, štatistiky predaja a živé aktualizácie. Portfóliové demo s ukážkovými dátami."
+msgstr "Manažérsky prehľad v Phoenix LiveView pre obchod s oblečením: inventár, štatistiky predaja a živé aktualizácie. Portfóliové demo s ukážkovými dátami."
 
 #: lib/clothing_store_web/live/user_settings_live.ex:190
 #, elixir-autogen, elixir-format
@@ -162,7 +162,7 @@ msgstr "Odkaz na potvrdenie zmeny e-mailu bol odoslaný na novú adresu."
 #: lib/clothing_store_web/components/layouts.ex:292
 #, elixir-autogen, elixir-format
 msgid "A manager dashboard for a clothing store, built as a portfolio demo. Everything is sample data and resets every night at %{time} (%{timezone})."
-msgstr "Manažérsky dashboard pre obchod s oblečením, vytvorený ako portfóliové demo. Všetky dáta sú ukážkové a každú noc o %{time} (%{timezone}) sa obnovia."
+msgstr "Manažérsky prehľad pre obchod s oblečením, vytvorený ako portfóliové demo. Všetky dáta sú ukážkové a každú noc o %{time} (%{timezone}) sa obnovia."
 
 #: lib/clothing_store_web/components/product_components.ex:147
 #, elixir-autogen, elixir-format
@@ -546,7 +546,7 @@ msgstr "Popis"
 #: lib/clothing_store_web/components/product_components.ex:318
 #, elixir-autogen, elixir-format
 msgid "Discount (optional)"
-msgstr "Zľava (voliteľné)"
+msgstr "Zľava (nepovinné)"
 
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:33
 #, elixir-autogen, elixir-format
@@ -811,7 +811,7 @@ msgstr "jún"
 #: lib/clothing_store_web/live/user_login_live.ex:56
 #, elixir-autogen, elixir-format
 msgid "Keep me logged in"
-msgstr "Zostať prihlásený"
+msgstr "Zapamätať si ma"
 
 #: lib/clothing_store_web/controllers/product_controller.ex:109
 #, elixir-autogen, elixir-format
@@ -903,7 +903,7 @@ msgstr "Málo: zostáva %{stock}"
 #: lib/clothing_store_web/components/layouts/shop.html.heex:12
 #, elixir-autogen, elixir-format
 msgid "Main"
-msgstr "Hlavná"
+msgstr "Hlavná navigácia"
 
 #: lib/clothing_store_web/live/user_login_live.ex:9
 #, elixir-autogen, elixir-format
@@ -1547,7 +1547,7 @@ msgstr "Veľkosť"
 #: lib/clothing_store_web/components/product_components.ex:271
 #, elixir-autogen, elixir-format
 msgid "Sizes and colours (optional)"
-msgstr "Veľkosti a farby (voliteľné)"
+msgstr "Veľkosti a farby (nepovinné)"
 
 #: lib/clothing_store_web/components/layouts/app.html.heex:7
 #: lib/clothing_store_web/components/layouts/shop.html.heex:8
@@ -1736,7 +1736,7 @@ msgstr "Posledných 12 mesiacov."
 #: lib/clothing_store_web/controllers/error_html.ex:15
 #, elixir-autogen, elixir-format
 msgid "The page you're looking for doesn't exist. Maybe the product was deleted, or the nightly reset removed it."
-msgstr "Hľadaná stránka neexistuje. Produkt bol možno odstránený alebo ho odstránilo nočné obnovenie."
+msgstr "Hľadaná stránka neexistuje. Možno bol produkt odstránený alebo zmizol pri nočnom obnovení."
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:213
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:18
@@ -1784,7 +1784,7 @@ msgstr "Téma: svetlá"
 #: lib/clothing_store_web/components/layouts.ex:141
 #, elixir-autogen, elixir-format
 msgid "This is a manager dashboard for a clothing store, built as a portfolio project with Elixir and Phoenix LiveView. Everything here is sample data, so go ahead and try:"
-msgstr "Toto je manažérsky dashboard pre obchod s oblečením, vytvorený ako portfóliový projekt v Elixir a Phoenix LiveView. Všetky dáta sú ukážkové, takže pokojne skúšajte:"
+msgstr "Toto je manažérsky prehľad pre obchod s oblečením, vytvorený ako projekt do portfólia v jazyku Elixir a s Phoenix LiveView. Všetky dáta sú ukážkové, takže pokojne skúšajte:"
 
 #: lib/clothing_store_web/live/user_settings_live.ex:21
 #, elixir-autogen, elixir-format
@@ -1849,7 +1849,7 @@ msgstr "Skúste širší cenový rozsah, inú kategóriu alebo menej štítkov."
 #: lib/clothing_store_web/live/user_login_live.ex:16
 #, elixir-autogen, elixir-format
 msgid "Try the dashboard with the shared demo account: add, edit and delete anything. The data resets every night."
-msgstr "Vyskúšajte dashboard so zdieľaným demo účtom: pridávajte, upravujte a odstraňujte čokoľvek. Dáta sa každú noc obnovia."
+msgstr "Vyskúšajte prehľad so zdieľaným demo účtom: pridávajte, upravujte a odstraňujte čokoľvek. Dáta sa každú noc obnovia."
 
 #: lib/clothing_store_web/components/layouts.ex:175
 #: lib/clothing_store_web/live/user_login_live.ex:27
@@ -1906,7 +1906,7 @@ msgstr "Návštevníci online"
 #: lib/clothing_store_web/components/core_components.ex:144
 #, elixir-autogen, elixir-format
 msgid "We can't find the internet"
-msgstr "Nemôžeme nájsť internet"
+msgstr "Nie ste pripojení k internetu"
 
 #: lib/clothing_store_web/live/user_settings_live.ex:29
 #, elixir-autogen, elixir-format
@@ -2268,7 +2268,7 @@ msgstr "%{count} na ceste"
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:79
 #, elixir-autogen, elixir-format
 msgid "%{count} sold in 30 days"
-msgstr "%{count} predaných za 30 dní"
+msgstr "predané za 30 dní: %{count}"
 
 #: lib/clothing_store_web/live/shop_live/show.ex:29
 #, elixir-autogen, elixir-format
@@ -2491,7 +2491,7 @@ msgstr "Zásoby vystačia na ďalších 30 dní. Nižšie sa dá aj tak objedna�
 #: lib/clothing_store_web/live/shop_live/index.ex:25
 #, elixir-autogen, elixir-format
 msgid "The storefront of a demo clothing store, updated live from its manager dashboard. Nothing is sold."
-msgstr "Obchod s oblečením ako demo, naživo aktualizovaný z manažérskeho prehľadu. Nič sa nepredáva."
+msgstr "Demo obchod s oblečením, naživo aktualizovaný z manažérskeho prehľadu. Nič sa nepredáva."
 
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:30
 #, elixir-autogen, elixir-format

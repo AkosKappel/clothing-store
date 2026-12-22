@@ -29,7 +29,7 @@ msgstr "%{field} geändert"
 #: lib/clothing_store_web/components/sales_components.ex:38
 #, elixir-autogen, elixir-format
 msgid "%{month}: %{revenue} from %{sales}"
-msgstr "%{month}: %{revenue} aus %{sales}"
+msgstr "%{month}: %{revenue}, %{sales}"
 
 #: lib/clothing_store_web/components/product_components.ex:429
 #, elixir-autogen, elixir-format
@@ -172,7 +172,7 @@ msgstr "Eine Zeile mit der ID eines vorhandenen Produkts aktualisiert die enthal
 #: lib/clothing_store_web/controllers/page_controller.ex:11
 #, elixir-autogen, elixir-format
 msgid "About"
-msgstr "Über"
+msgstr "Über das Projekt"
 
 #: lib/clothing_store_web/components/layouts.ex:173
 #, elixir-autogen, elixir-format
