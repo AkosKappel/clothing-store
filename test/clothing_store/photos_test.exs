@@ -43,6 +43,18 @@ defmodule ClothingStore.PhotosTest do
     assert Photos.store(<<0xFF, 0xD8, 0xFF, "not really a jpeg">>) == {:error, :unreadable}
   end
 
+  test "takes a 24 megapixel phone photo, but nothing that decodes to much more" do
+    assert {:ok, _path} = Photos.store(jpeg_with_exif(5712, 4284))
+    assert Photos.store(jpeg_with_exif(5800, 4400)) == {:error, :too_large}
+
+    # few pixels, but 8 bytes each
+    {:ok, image} = Operation.black(4000, 3500, bands: 4)
+    {:ok, image} = Operation.copy(image, interpretation: :VIPS_INTERPRETATION_RGB16)
+    {:ok, image} = Operation.cast(image, :VIPS_FORMAT_USHORT)
+    {:ok, png} = Image.write_to_buffer(image, ".png")
+    assert Photos.store(png) == {:error, :too_large}
+  end
+
   test "clear/0 removes every upload but keeps the directory" do
     {:ok, "/uploads/" <> name} = Photos.store(jpeg_with_exif(10, 10))
     assert :ok = Photos.clear()

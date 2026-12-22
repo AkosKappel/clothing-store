@@ -4,15 +4,31 @@ defmodule ClothingStore.Products.Photos do
   so what is served is always a fresh image without metadata (no GPS, no hidden payload),
   at most 1600px on its longer side. Files get random names in the uploads
   directory, which the nightly reset empties.
+
+  A process stores them one after another: decoding takes a few hundred MB for some
+  images, so a few at once would use up the container's memory.
   """
+  use GenServer
 
   alias Vix.Vips.{Image, Operation}
 
   @max_side 1600
-  # bounds the memory a decode can take; a 40 MP photo is already larger than phones take
-  @max_pixels 40_000_000
+  # both bound the memory a decode can take: phones take 12 to 24 MP photos with 3 bytes
+  # per pixel, while a 16-bit PNG has up to 8
+  @max_pixels 25_000_000
+  @max_decoded_bytes 100_000_000
   # the uploads only live until the nightly reset; this keeps one day of abuse small
   @max_files 300
+
+  def start_link(opts), do: GenServer.start_link(__MODULE__, opts, name: __MODULE__)
+
+  @impl true
+  def init(_opts), do: {:ok, nil}
+
+  # hibernating frees the image, which would otherwise stay in memory until the next upload
+  @impl true
+  def handle_call({:store, binary}, _from, state),
+    do: {:reply, store_now(binary), state, :hibernate}
 
   @doc "The directory uploaded photos are stored in and served from (`/uploads/...`)."
   def dir, do: Application.fetch_env!(:clothing_store, :uploads_dir)
@@ -24,9 +40,12 @@ defmodule ClothingStore.Products.Photos do
   Re-encodes a JPEG, PNG or WebP image and stores it. Returns `{:ok, public_path}` or
   `{:error, reason}`, where reason is `:not_an_image`, `:full`, `:too_large` or `:unreadable`.
   """
+  def store(binary) when is_binary(binary),
+    do: GenServer.call(__MODULE__, {:store, binary}, :infinity)
+
   # the directory is configuration and the name random hex: nothing comes from the visitor
   # sobelow_skip ["Traversal.FileModule"]
-  def store(binary) when is_binary(binary) do
+  defp store_now(binary) do
     with :ok <- check_type(binary),
          :ok <- check_room(),
          {:ok, webp} <- reencode(binary) do
@@ -67,7 +86,7 @@ defmodule ClothingStore.Products.Photos do
   defp reencode(binary) do
     # new_from_buffer reads only the header, so the size is checked before decoding
     with {:ok, header} <- Image.new_from_buffer(binary),
-         true <- Image.width(header) * Image.height(header) <= @max_pixels,
+         true <- decodable?(header),
          {:ok, image} <-
            Operation.thumbnail_buffer(binary, @max_side, height: @max_side, size: :VIPS_SIZE_DOWN),
          {:ok, webp} <- Image.write_to_buffer(image, ".webp[Q=80,strip]") do
@@ -76,5 +95,13 @@ defmodule ClothingStore.Products.Photos do
       false -> {:error, :too_large}
       {:error, _reason} -> {:error, :unreadable}
     end
+  end
+
+  defp decodable?(header) do
+    pixels = Image.width(header) * Image.height(header)
+    bytes_per_sample = if Image.format(header) == :VIPS_FORMAT_USHORT, do: 2, else: 1
+
+    pixels <= @max_pixels and
+      pixels * Image.bands(header) * bytes_per_sample <= @max_decoded_bytes
   end
 end

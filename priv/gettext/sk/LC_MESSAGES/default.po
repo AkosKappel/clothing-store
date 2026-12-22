@@ -2247,8 +2247,8 @@ msgstr "Fotku sa nepodarilo nahrať."
 
 #: lib/clothing_store_web/live/product_live/form.ex:232
 #, elixir-autogen, elixir-format
-msgid "The photo has too many pixels (at most 40 megapixels)."
-msgstr "Fotka má príliš veľa pixelov (najviac 40 megapixelov)."
+msgid "The photo has too many pixels (at most 25 megapixels, fewer with 16-bit colour)."
+msgstr "Fotka má príliš veľa pixelov (najviac 25 megapixelov, pri 16-bitových farbách menej)."
 
 #: lib/clothing_store_web/components/product_components.ex:361
 #, elixir-autogen, elixir-format

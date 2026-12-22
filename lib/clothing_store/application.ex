@@ -14,7 +14,8 @@ defmodule ClothingStore.Application do
         {DNSCluster, query: Application.get_env(:clothing_store, :dns_cluster_query) || :ignore},
         {Phoenix.PubSub, name: ClothingStore.PubSub},
         ClothingStoreWeb.Presence,
-        {Finch, name: ClothingStore.Finch}
+        {Finch, name: ClothingStore.Finch},
+        ClothingStore.Products.Photos
       ] ++ purger() ++ demo_children() ++ [ClothingStoreWeb.Endpoint]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

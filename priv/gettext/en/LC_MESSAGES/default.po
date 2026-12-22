@@ -2238,7 +2238,7 @@ msgstr ""
 
 #: lib/clothing_store_web/live/product_live/form.ex:232
 #, elixir-autogen, elixir-format
-msgid "The photo has too many pixels (at most 40 megapixels)."
+msgid "The photo has too many pixels (at most 25 megapixels, fewer with 16-bit colour)."
 msgstr ""
 
 #: lib/clothing_store_web/components/product_components.ex:361

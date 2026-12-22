@@ -229,7 +229,8 @@ defmodule ClothingStoreWeb.ProductLive.Form do
   defp photo_error(:not_an_image), do: gettext("Choose a JPEG, PNG or WebP image.")
 
   defp photo_error(:too_large),
-    do: gettext("The photo has too many pixels (at most 40 megapixels).")
+    do:
+      gettext("The photo has too many pixels (at most 25 megapixels, fewer with 16-bit colour).")
 
   defp photo_error(:full),
     do: gettext("The demo has enough uploaded photos for today. Use a photo URL instead.")
