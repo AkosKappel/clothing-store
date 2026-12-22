@@ -148,6 +148,14 @@ defmodule ClothingStoreWeb.Helpers do
 
   def parse_page(_page), do: 1
 
+  @doc "The query string of the current page, or nil."
+  def current_query(assigns) do
+    # LiveViews, see ClothingStoreWeb.CurrentPath
+    if assigns[:current_path],
+      do: assigns[:current_query],
+      else: assigns[:conn] && assigns.conn.query_string
+  end
+
   def current_path(assigns) do
     cond do
       # LiveViews, see ClothingStoreWeb.CurrentPath

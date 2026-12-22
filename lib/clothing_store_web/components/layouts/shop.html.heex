@@ -21,7 +21,10 @@
       </span>
     </.link>
     <div class="flex items-center gap-2">
-      <.language_links link_class={link_class} />
+      <.language_links
+        query={ClothingStoreWeb.Helpers.current_query(assigns)}
+        link_class={link_class}
+      />
       <.theme_toggle class="rounded-md p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-red-600 [&>span:last-child]:sr-only" />
       <.button
         href={if assigns[:current_user], do: ~p"/", else: ~p"/users/log_in"}

@@ -10,6 +10,24 @@ defmodule ClothingStoreWeb.LocaleTest do
     assert conn.resp_cookies["locale"].value == "de"
   end
 
+  test "list parameters and a doubled leading slash survive the redirect", %{conn: conn} do
+    assert conn |> get("/shop?locale=de&tags[]=x") |> redirected_to() == "/shop?tags[]=x"
+
+    # set by hand: the test client reads "//shop" as a host
+    conn = %{build_conn(:get, "/shop?locale=de") | request_path: "//shop"}
+    assert conn |> ClothingStoreWeb.Endpoint.call([]) |> redirected_to() == "/shop"
+  end
+
+  test "the language links keep the page's query", %{conn: conn} do
+    {:ok, lv, _html} = live(conn, ~p"/shop?q=shirt")
+    assert has_element?(lv, ~s(#language a[href="?locale=de&q=shirt"]))
+
+    lv |> form("#shop-filter", %{q: "coat"}) |> render_change()
+    assert has_element?(lv, ~s(#language a[href="?locale=de&q=coat"]))
+
+    assert conn |> get("/about?x=1&locale=fr") |> html_response(200) =~ "?locale=sk&amp;x=1"
+  end
+
   test "an unknown locale is ignored", %{conn: conn} do
     conn = conn |> put_req_cookie("locale", "xx") |> get(~p"/users/log_in?locale=fr")
 

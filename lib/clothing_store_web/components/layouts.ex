@@ -10,6 +10,8 @@ defmodule ClothingStoreWeb.Layouts do
   """
   use ClothingStoreWeb, :html
 
+  alias Plug.Conn.Query
+
   embed_templates "layouts/*"
 
   @doc "A main navigation link, highlighted when `current_path` is its page or below it."
@@ -65,7 +67,8 @@ defmodule ClothingStoreWeb.Layouts do
     """
   end
 
-  @doc "Links to the same page in each language."
+  @doc "Links to the same page, with its filters, in each language."
+  attr :query, :string, required: true, doc: "the page's query string, or nil"
   attr :link_class, :string, required: true, doc: "the colours of the links"
 
   def language_links(assigns) do
@@ -78,7 +81,7 @@ defmodule ClothingStoreWeb.Layouts do
     >
       <a
         :for={{locale, name} <- [{"en", "English"}, {"de", "Deutsch"}, {"sk", "Slovenčina"}]}
-        href={"?locale=#{locale}"}
+        href={"?" <> locale_query(@query, locale)}
         hreflang={locale}
         lang={locale}
         title={name}
@@ -93,6 +96,13 @@ defmodule ClothingStoreWeb.Layouts do
     </div>
     """
   end
+
+  defp locale_query(query, locale),
+    do:
+      (query || "")
+      |> Query.decode()
+      |> Map.put("locale", locale)
+      |> Query.encode()
 
   @doc """
   Explains the demo on the first visit, decided server-side from the

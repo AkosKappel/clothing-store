@@ -79,7 +79,10 @@
         <.theme_toggle class="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm font-semibold text-ink-200 hover:bg-ink-700 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
       </li>
       <li class="px-3 py-2 lg:px-1">
-        <.language_links link_class="text-ink-300 hover:bg-ink-700 hover:text-white focus-visible:outline-white aria-[current]:bg-ink-700 aria-[current]:text-white" />
+        <.language_links
+          query={ClothingStoreWeb.Helpers.current_query(assigns)}
+          link_class="text-ink-300 hover:bg-ink-700 hover:text-white focus-visible:outline-white aria-[current]:bg-ink-700 aria-[current]:text-white"
+        />
       </li>
       <li>
         <button

@@ -16,13 +16,11 @@ defmodule ClothingStoreWeb.Locale do
   def init(opts), do: opts
 
   def call(%Plug.Conn{params: %{"locale" => locale}} = conn, _opts) when locale in @locales do
-    query = conn.query_params |> Map.delete("locale") |> URI.encode_query()
+    path = Phoenix.Controller.current_path(conn, Map.delete(conn.query_params, "locale"))
 
     conn
     |> put_resp_cookie("locale", locale, max_age: @max_age, same_site: "Lax")
-    |> Phoenix.Controller.redirect(
-      to: conn.request_path <> if(query == "", do: "", else: "?" <> query)
-    )
+    |> Phoenix.Controller.redirect(to: path)
     |> halt()
   end
 
