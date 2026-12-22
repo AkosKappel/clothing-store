@@ -94,7 +94,7 @@ defmodule ClothingStore.PurchasingTest do
                hd(ActivityFeed.recent())
 
       assert %{action: "restocked", changes: %{"stock" => [2, 7]}} =
-               hd(Products.list_versions(product.id))
+               hd(Products.History.list_versions(product.id))
 
       assert {:error, :not_open} = Purchasing.receive_order(order.id)
       assert {:error, :not_open} = Purchasing.cancel_order(order.id)

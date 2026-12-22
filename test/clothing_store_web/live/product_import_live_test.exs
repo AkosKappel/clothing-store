@@ -49,7 +49,7 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
       %{"id" => to_string(product.id), "title" => "Wool shirt"}
     ]
 
-    assert Products.import_products(rows) == {:ok, %{created: 0, updated: 2}}
+    assert Products.Import.import_products(rows) == {:ok, %{created: 0, updated: 2}}
     assert %{stock: 5, title: "Wool shirt"} = Products.get_product!(product.id)
   end
 
@@ -63,7 +63,7 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
 
   test "a row the database refuses undoes the rows before it" do
     product = product_fixture(title: "Linen shirt", stock: 3)
-    versions = length(Products.list_versions(product.id))
+    versions = length(Products.History.list_versions(product.id))
     Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
 
     rows = [
@@ -73,10 +73,10 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
       %{"title" => "Bad\0", "category" => "Shirts", "price" => "10", "stock" => "1"}
     ]
 
-    assert_raise Postgrex.Error, fn -> Products.import_products(rows) end
+    assert_raise Postgrex.Error, fn -> Products.Import.import_products(rows) end
 
     assert Products.get_product!(product.id).stock == 3
-    assert length(Products.list_versions(product.id)) == versions
+    assert length(Products.History.list_versions(product.id)) == versions
     assert Products.list_products(%{"q" => "Good"}) == []
     refute_received {_event, _product}
   end

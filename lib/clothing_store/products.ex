@@ -5,14 +5,11 @@ defmodule ClothingStore.Products do
 
   import Ecto.Query, warn: false
   alias ClothingStore.ActivityFeed
-  alias ClothingStore.Products.{Product, Variant, Version}
+  alias ClothingStore.Products.{History, Product, Variant}
   alias ClothingStore.Repo
 
   # the public demo resets nightly; this keeps visitors from filling the database until then
   @max_products 200
-  @snapshot_fields ~w(title description category price stock tags photo discount_percent discount_starts_on discount_ends_on)a
-  # what restoring a version puts back: everything but the stock
-  @revertable Enum.map(@snapshot_fields -- [:stock], &to_string/1)
   # pg_advisory_xact_lock key that serializes creates, so the cap can't be overshot
   @create_lock 7_201_001
 
@@ -213,27 +210,24 @@ defmodule ClothingStore.Products do
       ** (Ecto.NoResultsError)
 
   """
-  def get_product!(id) do
-    # ids from the URL beyond bigint would crash the query; no product has one
-    case Ecto.Type.cast(:id, id) do
-      {:ok, id} when id in 1..@max_id -> active() |> Repo.get!(id) |> Repo.preload(:variants)
-      _ -> raise Ecto.NoResultsError, queryable: Product
+  def get_product!(id),
+    do: get_product(id) || raise(Ecto.NoResultsError, queryable: Product)
+
+  @doc "Like `get_product!/1`, but `nil` when there is no such product (or the id is not one)."
+  def get_product(id) do
+    case cast_id(id) do
+      {:ok, id} -> active() |> Repo.get(id) |> Repo.preload(:variants)
+      :error -> nil
     end
   end
 
   @doc "An id from a URL or form as `{:ok, id}`, or `:error` when no row could have it."
   def cast_id(id) do
     case Ecto.Type.cast(:id, id) do
+      # ids beyond bigint would crash the query
       {:ok, id} when id in 1..@max_id -> {:ok, id}
       _ -> :error
     end
-  end
-
-  @doc "Like `get_product!/1`, but `nil` when there is no such product (or the id is not one)."
-  def get_product(id) do
-    get_product!(id)
-  rescue
-    Ecto.NoResultsError -> nil
   end
 
   @doc """
@@ -278,108 +272,34 @@ defmodule ClothingStore.Products do
     end
   end
 
-  @max_import_rows 100
-  # what a new product gets when the import leaves these columns out
-  @import_defaults %{"description" => "Imported product.", "photo" => "/images/logo.svg"}
-  @import_fields ~w(title category price stock tags description photo)
-
-  @doc "The most rows one import may have."
-  def max_import_rows, do: @max_import_rows
-
   @doc """
-  Creates and updates products from imported rows: maps with string keys
-  (`"id"`, `"title"`, `"category"`, `"price"`, `"stock"`, `"tags"`, `"description"`,
-  `"photo"`). A row whose id matches a product updates the columns it has; any other
-  row creates a product. Every row is validated first, and nothing is saved unless all
-  of them are valid and the new products fit in the catalogue.
+  Saves a batch of `{ref, :create, attrs}` and `{ref, {:update, id}, attrs}` in one
+  transaction: a save that fails undoes the ones before it. The feed, the history and
+  open pages hear about the products only once all of them are saved.
 
-  Returns `{:ok, %{created: n, updated: n}}` or `{:error, [{row_number, message}]}`,
-  where row 1 is the header line.
+  Returns `{:ok, %{created: n, updated: n}}`, or `{:error, {ref, reason}}` with the
+  changeset or `:not_found` of the first save that failed.
   """
-  def import_products(rows) when length(rows) > @max_import_rows,
-    do: {:error, [{1, "An import can have at most #{@max_import_rows} rows"}]}
-
-  def import_products(rows) do
-    plans = rows |> Enum.with_index(2) |> Enum.map(fn {row, line} -> {line, plan_import(row)} end)
-    errors = for {line, {:error, message}} <- plans, do: {line, message}
-    creates = Enum.count(plans, &match?({_, {:create, _}}, &1))
-
-    cond do
-      errors != [] ->
-        {:error, errors}
-
-      count_products() + creates > @max_products ->
-        {:error, [{1, "The import would go over the demo's limit of #{@max_products} products"}]}
-
-      true ->
-        apply_imports(plans)
-    end
-  end
-
-  defp plan_import(row) do
-    attrs =
-      row
-      |> Map.take(@import_fields)
-      |> Map.reject(fn {_key, value} -> String.trim(value) == "" end)
-      |> Map.update("tags", nil, &parse_tags/1)
-      |> Map.reject(fn {_key, value} -> is_nil(value) end)
-
-    {action, changeset} =
-      case import_target(row["id"]) do
-        nil -> {:create, Product.changeset(%Product{}, Map.merge(@import_defaults, attrs))}
-        product -> {{:update, product}, Product.changeset(product, attrs)}
-      end
-
-    cond do
-      not changeset.valid? -> {:error, changeset_message(changeset)}
-      action == :create -> {:create, Map.merge(@import_defaults, attrs)}
-      true -> {action, attrs}
-    end
-  end
-
-  defp import_target(id) do
-    case Ecto.Type.cast(:id, id) do
-      # with its variants, so an imported stock can't contradict them
-      {:ok, id} when id in 1..@max_id -> active() |> Repo.get(id) |> Repo.preload(:variants)
-      _ -> nil
-    end
-  end
-
-  # one transaction, so a row that fails after all undoes the ones before it; the feed,
-  # the history and open pages hear about the products only once all of them are saved
-  defp apply_imports(plans) do
-    with {:ok, saved} <- Repo.transaction(fn -> Enum.map(plans, &apply_import/1) end) do
+  def save_all(saves) do
+    with {:ok, saved} <- Repo.transaction(fn -> Enum.map(saves, &save_one/1) end) do
       for {kind, before, product} <- saved, do: announce({:ok, product}, kind, before)
       counts = Enum.frequencies_by(saved, &elem(&1, 0))
       {:ok, %{created: counts["created"] || 0, updated: counts["updated"] || 0}}
     end
   end
 
-  defp apply_import({line, {:create, attrs}}),
-    do: {"created", nil, attrs |> insert_product() |> saved_or_rollback(line)}
+  defp save_one({ref, :create, attrs}),
+    do: {"created", nil, attrs |> insert_product() |> saved_or_rollback(ref)}
 
-  # read again: an earlier row or a sale may have changed it since it was planned
-  defp apply_import({line, {{:update, product}, attrs}}) do
-    case import_target(product.id) do
-      nil -> Repo.rollback([{line, "This product was just deleted"}])
-      current -> {"updated", current, current |> save_product(attrs) |> saved_or_rollback(line)}
+  defp save_one({ref, {:update, id}, attrs}) do
+    case get_product(id) do
+      nil -> Repo.rollback({ref, :not_found})
+      current -> {"updated", current, current |> save_product(attrs) |> saved_or_rollback(ref)}
     end
   end
 
-  defp saved_or_rollback({:ok, product}, _line), do: product
-
-  defp saved_or_rollback({:error, changeset}, line),
-    do: Repo.rollback([{line, changeset_message(changeset)}])
-
-  defp changeset_message(changeset) do
-    changeset
-    |> Ecto.Changeset.traverse_errors(fn {message, opts} ->
-      Regex.replace(~r"%{(\w+)}", message, fn _, key ->
-        opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
-      end)
-    end)
-    |> Enum.map_join("; ", fn {field, messages} -> "#{field} #{Enum.join(messages, ", ")}" end)
-  end
+  defp saved_or_rollback({:ok, product}, _ref), do: product
+  defp saved_or_rollback({:error, changeset}, ref), do: Repo.rollback({ref, changeset})
 
   @stale_message "Someone else saved this product while you were editing it. Check your changes and save again to keep them."
 
@@ -492,7 +412,7 @@ defmodule ClothingStore.Products do
         set: [updated_at: DateTime.utc_now(:second)]
       )
 
-    log_version(received, "restocked", ActivityFeed.changes(product, received))
+    History.log(received, "restocked", ActivityFeed.changes(product, received))
     received
   end
 
@@ -548,7 +468,7 @@ defmodule ClothingStore.Products do
   catalogue has room for it.
   """
   def restore_product(id) do
-    with {:ok, id} when id in 1..@max_id <- Ecto.Type.cast(:id, id),
+    with {:ok, id} <- cast_id(id),
          %Product{deleted_at: %DateTime{}} = product <- Repo.get(Product, id),
          false <- catalogue_full?() do
       product
@@ -567,39 +487,6 @@ defmodule ClothingStore.Products do
     cutoff = DateTime.add(DateTime.utc_now(), -minutes, :minute)
     {count, _} = Repo.delete_all(from(p in Product, where: p.deleted_at < ^cutoff))
     count
-  end
-
-  @doc "A product's versions, newest first."
-  def list_versions(product_id, limit \\ 30) do
-    Version
-    |> where([v], v.product_id == ^product_id)
-    |> order_by(desc: :inserted_at, desc: :id)
-    |> limit(^limit)
-    |> Repo.all()
-  end
-
-  @doc """
-  The prices a product had, newest first, as `{price, since}`, from its versions
-  (newest first): the first version and each change of the price.
-  """
-  def price_history(versions) do
-    for %Version{} = version <- Enum.reverse(versions),
-        version.action == "created" or Map.has_key?(version.changes, "price"),
-        reduce: [] do
-      history ->
-        [{Decimal.new(to_string(version.snapshot["price"])), version.inserted_at} | history]
-    end
-  end
-
-  @doc "Puts back a version's title, description, category, price, tags and photo (not the stock)."
-  def revert_to_version(%Product{} = product, version_id) do
-    with {:ok, version_id} <- cast_id(version_id),
-         %Version{snapshot: snapshot} <-
-           Repo.get_by(Version, id: version_id, product_id: product.id) do
-      update_product(product, Map.take(snapshot, @revertable))
-    else
-      _ -> {:error, :not_found}
-    end
   end
 
   @doc """
@@ -629,22 +516,12 @@ defmodule ClothingStore.Products do
     ActivityFeed.product_event(kind, product, changes)
 
     if kind != "deleted" and (kind != "updated" or changes != %{}),
-      do: log_version(product, kind, changes)
+      do: History.log(product, kind, changes)
 
     result
   end
 
   defp log_event(error, _kind, _before), do: error
-
-  defp log_version(product, action, changes) do
-    Repo.insert!(%Version{
-      product_id: product.id,
-      action: action,
-      snapshot:
-        product |> Map.take(@snapshot_fields) |> Map.new(fn {k, v} -> {to_string(k), v} end),
-      changes: changes
-    })
-  end
 
   defp notify_subscribers({:ok, product}, event) do
     Phoenix.PubSub.broadcast(ClothingStore.PubSub, "products", {event, product})

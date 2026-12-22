@@ -46,14 +46,14 @@ defmodule ClothingStoreWeb.ProductLive.Show do
   def render(assigns), do: ProductHTML.show(assigns)
 
   defp load(socket, product) do
-    versions = Products.list_versions(product.id)
+    versions = Products.History.list_versions(product.id)
 
     socket
     |> assign(
       page_title: product.title,
       product: product,
       versions: versions,
-      price_history: Products.price_history(versions)
+      price_history: Products.History.price_history(versions)
     )
     |> assign(forecast(product))
   end

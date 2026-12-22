@@ -1,7 +1,7 @@
 defmodule ClothingStoreWeb.ProductLive.Import do
   @moduledoc """
   Inventory import from a CSV file in the export's format. Small files only
-  (100 KB, `Products.max_import_rows/0` rows); every row is checked before
+  (100 KB, `Products.Import.max_rows/0` rows); every row is checked before
   anything is saved.
   """
   use ClothingStoreWeb, :live_view
@@ -33,7 +33,7 @@ defmodule ClothingStoreWeb.ProductLive.Import do
           </p>
           <p>
             {gettext("At most %{rows} rows and %{kb} KB. If any row is invalid, nothing is imported.",
-              rows: Products.max_import_rows(),
+              rows: Products.Import.max_rows(),
               kb: div(@max_bytes, 1000)
             )}
           </p>
@@ -140,14 +140,14 @@ defmodule ClothingStoreWeb.ProductLive.Import do
   # sobelow_skip ["Traversal.FileModule"]
   defp read_upload(%{path: path}, _entry), do: {:ok, File.read!(path)}
 
-  @doc "Parses an import file and hands its rows to `Products.import_products/1`."
+  @doc "Parses an import file and hands its rows to `Products.Import.import_products/1`."
   def import_csv(csv) do
     with {:ok, [header | rows]} <- CSV.decode(csv),
          header = Enum.map(header, &(&1 |> String.trim() |> String.downcase())),
          true <- Enum.any?(header, &(&1 in ["id", "title"])) || :no_columns do
       rows
       |> Enum.map(fn row -> header |> Enum.zip(Enum.map(row, &CSV.unguard/1)) |> Map.new() end)
-      |> Products.import_products()
+      |> Products.Import.import_products()
     else
       :no_columns ->
         {:error, [{1, gettext("The first line must name the columns, including id or title")}]}

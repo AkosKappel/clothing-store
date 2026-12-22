@@ -35,7 +35,7 @@ defmodule ClothingStoreWeb.HistoryTest do
     {:ok, _} = Products.update_product(product, %{title: "Hemp shirt", price: "45.00"})
     {:ok, _} = Products.restock_product(product)
 
-    [restocked, edited, created] = Products.list_versions(product.id)
+    [restocked, edited, created] = Products.History.list_versions(product.id)
 
     assert {restocked.action, edited.action, created.action} ==
              {"restocked", "updated", "created"}
@@ -58,9 +58,9 @@ defmodule ClothingStoreWeb.HistoryTest do
   test "versions of another product can't be restored", %{conn: conn} do
     product = product_fixture()
     other = product_fixture()
-    [version] = Products.list_versions(other.id)
+    [version] = Products.History.list_versions(other.id)
 
-    assert {:error, :not_found} = Products.revert_to_version(product, version.id)
+    assert {:error, :not_found} = Products.History.revert_to_version(product, version.id)
     conn = post(conn, ~p"/products/#{product}/versions/#{version.id}/revert")
     assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "can't be restored"
   end

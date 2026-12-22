@@ -59,7 +59,10 @@ defmodule ClothingStore.DiscountsTest do
     {:ok, _} = Products.update_product(product, %{title: "Renamed"})
 
     prices =
-      product.id |> Products.list_versions() |> Products.price_history() |> Enum.map(&elem(&1, 0))
+      product.id
+      |> Products.History.list_versions()
+      |> Products.History.price_history()
+      |> Enum.map(&elem(&1, 0))
 
     assert Enum.map(prices, &Decimal.to_string/1) == ["45.00", "50.00"]
   end

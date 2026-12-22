@@ -86,7 +86,7 @@ defmodule ClothingStoreWeb.ProductController do
   def revert(conn, %{"id" => id, "version_id" => version_id}) do
     product = Products.get_product!(id)
 
-    case Products.revert_to_version(product, version_id) do
+    case Products.History.revert_to_version(product, version_id) do
       {:ok, product} ->
         conn
         |> put_flash(
