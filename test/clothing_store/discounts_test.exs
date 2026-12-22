@@ -45,6 +45,13 @@ defmodule ClothingStore.DiscountsTest do
              })
   end
 
+  test "moving only the start past the end is refused" do
+    changeset =
+      Product.changeset(discounted(), %{discount_starts_on: Date.add(@today, 2)})
+
+    assert %{discount_ends_on: ["can't be before the start"]} = errors_on(changeset)
+  end
+
   test "sales use the discounted price and statistics add up the discount" do
     product = discounted()
     {:ok, transaction} = Transactions.record_sale([{product, 2}])

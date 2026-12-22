@@ -105,18 +105,20 @@ defmodule ClothingStore.Products.Product do
       |> validate_required([:discount_starts_on, :discount_ends_on],
         message: "is needed for a discount"
       )
-      |> validate_change(:discount_ends_on, &validate_ends_on(&1, &2, changeset))
+      |> validate_discount_order()
     else
       changeset
     end
   end
 
-  defp validate_ends_on(:discount_ends_on, ends_on, changeset) do
+  # checked whichever of the two dates changed
+  defp validate_discount_order(changeset) do
     starts_on = get_field(changeset, :discount_starts_on)
+    ends_on = get_field(changeset, :discount_ends_on)
 
-    if starts_on && Date.before?(ends_on, starts_on),
-      do: [discount_ends_on: "can't be before the start"],
-      else: []
+    if starts_on && ends_on && Date.before?(ends_on, starts_on),
+      do: add_error(changeset, :discount_ends_on, "can't be before the start"),
+      else: changeset
   end
 
   @doc "Whether the product's discount runs on `date`."
