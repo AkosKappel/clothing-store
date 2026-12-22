@@ -78,8 +78,9 @@ defmodule ClothingStore.Purchasing do
   Orders `%{product_id => quantity}`, both as they come from the form; products
   with an empty or zero quantity are left out.
   """
-  def create_order(quantities) when is_map(quantities) do
-    with {:ok, items} <- parse_items(quantities),
+  def create_order(quantities) when is_non_struct_map(quantities) do
+    with :ok <- check_size(quantities),
+         {:ok, items} <- parse_items(quantities),
          :ok <- check_room() do
       order = Repo.insert!(%Order{items: items})
       broadcast()
@@ -88,6 +89,11 @@ defmodule ClothingStore.Purchasing do
   end
 
   def create_order(_quantities), do: {:error, :invalid}
+
+  # the form has one entry per product; each entry is looked up in the database
+  defp check_size(quantities) do
+    if map_size(quantities) <= Products.max_products(), do: :ok, else: {:error, :invalid}
+  end
 
   defp parse_items(quantities) do
     items =

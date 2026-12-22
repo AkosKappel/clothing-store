@@ -63,6 +63,8 @@ defmodule ClothingStore.PurchasingTest do
             %{"0" => "1"},
             %{"x" => "1"},
             %{id => "1", "0#{id}" => "1"},
+            # more entries than the catalogue can have products
+            Map.new(1..Products.max_products(), &{"x#{&1}", ""}) |> Map.put(id, "1"),
             "text"
           ],
           do: assert({:error, :invalid} = Purchasing.create_order(quantities))
