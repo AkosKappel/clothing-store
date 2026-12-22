@@ -61,6 +61,26 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
     assert Products.list_products(%{"q" => "Good"}) == []
   end
 
+  test "a row the database refuses undoes the rows before it" do
+    product = product_fixture(title: "Linen shirt", stock: 3)
+    versions = length(Products.list_versions(product.id))
+    Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+
+    rows = [
+      %{"id" => to_string(product.id), "stock" => "9"},
+      %{"title" => "Good", "category" => "Shirts", "price" => "10", "stock" => "1"},
+      # valid for the changeset, but Postgres stores no NUL bytes
+      %{"title" => "Bad\0", "category" => "Shirts", "price" => "10", "stock" => "1"}
+    ]
+
+    assert_raise Postgrex.Error, fn -> Products.import_products(rows) end
+
+    assert Products.get_product!(product.id).stock == 3
+    assert length(Products.list_versions(product.id)) == versions
+    assert Products.list_products(%{"q" => "Good"}) == []
+    refute_received {_event, _product}
+  end
+
   test "files without usable columns are refused" do
     assert {:error, [{1, _}]} = Import.import_csv("foo,bar\n1,2\n")
     assert {:error, [{1, _}]} = Import.import_csv(~s("broken))

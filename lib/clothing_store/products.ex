@@ -248,7 +248,11 @@ defmodule ClothingStore.Products do
       {:error, %Ecto.Changeset{}}
 
   """
-  def create_product(attrs \\ %{}) do
+  def create_product(attrs \\ %{}),
+    do: attrs |> insert_product() |> announce("created", nil)
+
+  # the save alone: the caller announces it once it is committed
+  defp insert_product(attrs) do
     changeset = Product.changeset(%Product{variants: []}, attrs)
 
     Repo.transaction(fn ->
@@ -259,8 +263,6 @@ defmodule ClothingStore.Products do
         {:error, changeset} -> Repo.rollback(changeset)
       end
     end)
-    |> log_event("created", nil)
-    |> notify_subscribers(:product_created)
   end
 
   defp check_catalogue_limit(changeset) do
@@ -310,7 +312,7 @@ defmodule ClothingStore.Products do
         {:error, [{1, "The import would go over the demo's limit of #{@max_products} products"}]}
 
       true ->
-        {:ok, Enum.reduce(plans, %{created: 0, updated: 0}, &apply_import/2)}
+        apply_imports(plans)
     end
   end
 
@@ -343,16 +345,31 @@ defmodule ClothingStore.Products do
     end
   end
 
-  defp apply_import({_line, {:create, attrs}}, counts) do
-    {:ok, _} = create_product(attrs)
-    Map.update!(counts, :created, &(&1 + 1))
+  # one transaction, so a row that fails after all undoes the ones before it; the feed,
+  # the history and open pages hear about the products only once all of them are saved
+  defp apply_imports(plans) do
+    with {:ok, saved} <- Repo.transaction(fn -> Enum.map(plans, &apply_import/1) end) do
+      for {kind, before, product} <- saved, do: announce({:ok, product}, kind, before)
+      counts = Enum.frequencies_by(saved, &elem(&1, 0))
+      {:ok, %{created: counts["created"] || 0, updated: counts["updated"] || 0}}
+    end
   end
 
+  defp apply_import({line, {:create, attrs}}),
+    do: {"created", nil, attrs |> insert_product() |> saved_or_rollback(line)}
+
   # read again: an earlier row or a sale may have changed it since it was planned
-  defp apply_import({_line, {{:update, product}, attrs}}, counts) do
-    {:ok, _} = product.id |> import_target() |> update_product(attrs)
-    Map.update!(counts, :updated, &(&1 + 1))
+  defp apply_import({line, {{:update, product}, attrs}}) do
+    case import_target(product.id) do
+      nil -> Repo.rollback([{line, "This product was just deleted"}])
+      current -> {"updated", current, current |> save_product(attrs) |> saved_or_rollback(line)}
+    end
   end
+
+  defp saved_or_rollback({:ok, product}, _line), do: product
+
+  defp saved_or_rollback({:error, changeset}, line),
+    do: Repo.rollback([{line, changeset_message(changeset)}])
 
   defp changeset_message(changeset) do
     changeset
@@ -378,14 +395,15 @@ defmodule ClothingStore.Products do
       {:error, %Ecto.Changeset{}}
 
   """
-  def update_product(%Product{} = product, attrs) do
+  def update_product(%Product{} = product, attrs),
+    do: product |> save_product(attrs) |> announce("updated", product)
+
+  defp save_product(product, attrs) do
     product
     |> Repo.preload(:variants)
     |> Product.changeset(attrs)
     |> Ecto.Changeset.optimistic_lock(:lock_version)
     |> Repo.update(stale_error_field: :base, stale_error_message: @stale_message)
-    |> log_event("updated", product)
-    |> notify_subscribers(:product_updated)
   end
 
   @restock_amount 10
@@ -596,6 +614,12 @@ defmodule ClothingStore.Products do
   def change_product(%Product{} = product, attrs \\ %{}) do
     product |> Repo.preload(:variants) |> Product.changeset(attrs)
   end
+
+  defp announce(result, "created", before),
+    do: result |> log_event("created", before) |> notify_subscribers(:product_created)
+
+  defp announce(result, "updated", before),
+    do: result |> log_event("updated", before) |> notify_subscribers(:product_updated)
 
   # the feed gets every event; the history gets each state the product was in
   defp log_event({:ok, product} = result, kind, before) do
