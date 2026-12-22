@@ -203,6 +203,14 @@ defmodule ClothingStoreWeb.ProductLive.Form do
     {:noreply, assign(socket, newer: newer, newer_fields: Enum.map(fields, &field_label/1))}
   end
 
+  def handle_info({:products_saved, products}, socket) do
+    # a file can have several rows for one product; the last one is the newest
+    case Enum.filter(products, &(&1.id == socket.assigns.product.id)) do
+      [] -> {:noreply, socket}
+      saves -> handle_info({:product_updated, List.last(saves)}, socket)
+    end
+  end
+
   # other products, and the nightly reset (which ends the session anyway)
   def handle_info({event, _product}, socket)
       when event in [:product_created, :product_updated, :product_deleted],

@@ -36,7 +36,7 @@ msgstr "%{month}: %{revenue}, %{sales}"
 msgid "%{stock} in stock"
 msgstr "%{stock} auf Lager"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:71
+#: lib/clothing_store_web/controllers/product_controller.ex:75
 #, elixir-autogen, elixir-format
 msgid "%{title} is back."
 msgstr "%{title} ist wieder da."
@@ -46,7 +46,7 @@ msgstr "%{title} ist wieder da."
 msgid "%{title} was deleted"
 msgstr "%{title} wurde gelöscht"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:139
+#: lib/clothing_store_web/controllers/product_controller.ex:143
 #: lib/clothing_store_web/live/product_live/show.ex:32
 #, elixir-autogen, elixir-format
 msgid "%{title} was deleted."
@@ -142,7 +142,7 @@ msgid_plural "%{count} visitors online"
 msgstr[0] "1 Besucher online"
 msgstr[1] "%{count} Besucher online"
 
-#: lib/clothing_store_web/components/layouts.ex:392
+#: lib/clothing_store_web/components/layouts.ex:402
 #, elixir-autogen, elixir-format
 msgid "A Phoenix LiveView manager dashboard for a clothing store: inventory, sales statistics and live updates. A portfolio demo with sample data."
 msgstr "Ein Phoenix-LiveView-Manager-Dashboard für ein Bekleidungsgeschäft: Inventar, Verkaufsstatistik und Live-Updates. Eine Portfolio-Demo mit Beispieldaten."
@@ -152,7 +152,7 @@ msgstr "Ein Phoenix-LiveView-Manager-Dashboard für ein Bekleidungsgeschäft: In
 msgid "A link to confirm your email change has been sent to the new address."
 msgstr "Ein Link zur Bestätigung Ihrer neuen E-Mail-Adresse wurde an diese Adresse gesendet."
 
-#: lib/clothing_store_web/components/layouts.ex:292
+#: lib/clothing_store_web/components/layouts.ex:302
 #, elixir-autogen, elixir-format
 msgid "A manager dashboard for a clothing store, built as a portfolio demo. Everything is sample data and resets every night at %{time} (%{timezone})."
 msgstr "Ein Manager-Dashboard für ein Bekleidungsgeschäft, entwickelt als Portfolio-Demo. Alles sind Beispieldaten, die jede Nacht um %{time} (%{timezone}) zurückgesetzt werden."
@@ -162,24 +162,24 @@ msgstr "Ein Manager-Dashboard für ein Bekleidungsgeschäft, entwickelt als Port
 msgid "A path under /images/, or an https:// URL from %{hosts}."
 msgstr "Ein Pfad unter /images/ oder eine https://-URL von %{hosts}."
 
-#: lib/clothing_store_web/live/product_live/import.ex:30
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "A row with the id of an existing product updates the columns it has; every other row adds a product (without a description or photo it gets a placeholder)."
 msgstr "Eine Zeile mit der ID eines vorhandenen Produkts aktualisiert die enthaltenen Spalten; jede andere Zeile fügt ein Produkt hinzu (ohne Beschreibung oder Foto erhält es einen Platzhalter)."
 
-#: lib/clothing_store_web/components/layouts.ex:207
-#: lib/clothing_store_web/components/layouts/app.html.heex:72
+#: lib/clothing_store_web/components/layouts.ex:217
+#: lib/clothing_store_web/components/layouts/app.html.heex:77
 #: lib/clothing_store_web/controllers/page_controller.ex:11
 #, elixir-autogen, elixir-format
 msgid "About"
 msgstr "Über das Projekt"
 
-#: lib/clothing_store_web/components/layouts.ex:173
+#: lib/clothing_store_web/components/layouts.ex:183
 #, elixir-autogen, elixir-format
 msgid "About the project"
 msgstr "Über das Projekt"
 
-#: lib/clothing_store_web/components/layouts.ex:305
+#: lib/clothing_store_web/components/layouts.ex:315
 #: lib/clothing_store_web/controllers/error_html.ex:74
 #, elixir-autogen, elixir-format
 msgid "About this project"
@@ -200,7 +200,7 @@ msgstr "Konto erfolgreich erstellt!"
 msgid "Actions"
 msgstr "Aktionen"
 
-#: lib/clothing_store_web/components/layouts.ex:203
+#: lib/clothing_store_web/components/layouts.ex:213
 #: lib/clothing_store_web/live/activity_live.ex:15
 #: lib/clothing_store_web/live/activity_live.ex:44
 #, elixir-autogen, elixir-format
@@ -218,7 +218,7 @@ msgstr "Fügen Sie dem Katalog ein Produkt hinzu. Alle Felder außer Tags sind P
 msgid "Add a size"
 msgstr "Größe hinzufügen"
 
-#: lib/clothing_store_web/live/product_live/import.ex:23
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:6
 #, elixir-autogen, elixir-format
 msgid "Add or update products from a CSV file, for example an edited inventory export."
 msgstr "Produkte aus einer CSV-Datei hinzufügen oder aktualisieren, zum Beispiel aus einem bearbeiteten Inventar-Export."
@@ -233,17 +233,17 @@ msgstr "Fügen Sie das erste Produkt hinzu, um den Bestand zu verfolgen."
 msgid "Add the first product, or wait for the nightly reset to bring back the demo catalogue."
 msgstr "Fügen Sie das erste Produkt hinzu oder warten Sie, bis das nächtliche Zurücksetzen den Demo-Katalog wiederherstellt."
 
-#: lib/clothing_store_web/components/layouts.ex:149
+#: lib/clothing_store_web/components/layouts.ex:159
 #, elixir-autogen, elixir-format
 msgid "Add, edit and delete products"
 msgstr "Produkte hinzufügen, bearbeiten und löschen"
 
-#: lib/clothing_store_web/controllers/product_html.ex:59
+#: lib/clothing_store_web/controllers/product_html.ex:65
 #, elixir-autogen, elixir-format
 msgid "Added to the catalogue"
 msgstr "Zum Katalog hinzugefügt"
 
-#: lib/clothing_store_web/components/layouts.ex:165
+#: lib/clothing_store_web/components/layouts.ex:175
 #, elixir-autogen, elixir-format
 msgid "All data resets every night at %{time} (%{timezone})."
 msgstr "Alle Daten werden jede Nacht um %{time} (%{timezone}) zurückgesetzt."
@@ -284,7 +284,7 @@ msgstr "April"
 msgid "At least %{count} characters"
 msgstr "Mindestens %{count} Zeichen"
 
-#: lib/clothing_store_web/live/product_live/import.ex:35
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:18
 #, elixir-autogen, elixir-format
 msgid "At most %{rows} rows and %{kb} KB. If any row is invalid, nothing is imported."
 msgstr "Höchstens %{rows} Zeilen und %{kb} KB. Ist eine Zeile ungültig, wird nichts importiert."
@@ -335,19 +335,19 @@ msgstr "Bestseller"
 msgid "Both passwords match"
 msgstr "Beide Passwörter stimmen überein"
 
-#: lib/clothing_store_web/components/layouts.ex:351
+#: lib/clothing_store_web/components/layouts.ex:361
 #, elixir-autogen, elixir-format
 msgid "Built with"
 msgstr "Entwickelt mit"
 
-#: lib/clothing_store_web/live/product_live/import.ex:45
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "CSV file"
 msgstr "CSV-Datei"
 
 #: lib/clothing_store_web/components/core_components.ex:1022
 #: lib/clothing_store_web/components/product_components.ex:341
-#: lib/clothing_store_web/live/product_live/import.ex:63
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:47
 #: lib/clothing_store_web/live/purchase_order_live/index.ex:120
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:54
 #, elixir-autogen, elixir-format
@@ -359,7 +359,7 @@ msgstr "Abbrechen"
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:183
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:282
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:113
-#: lib/clothing_store_web/live/product_live/form.ex:272
+#: lib/clothing_store_web/live/product_live/form.ex:281
 #: lib/clothing_store_web/live/shop_live/index.ex:105
 #: lib/clothing_store_web/live/statistics_live.html.heex:122
 #, elixir-autogen, elixir-format
@@ -398,17 +398,12 @@ msgstr "Eine Änderung meldet Ihre anderen Sitzungen ab."
 msgid "Changing..."
 msgstr "Wird geändert..."
 
-#: lib/clothing_store_web/components/layouts.ex:154
+#: lib/clothing_store_web/components/layouts.ex:164
 #, elixir-autogen, elixir-format
 msgid "Check the transactions and the bestsellers"
 msgstr "Transaktionen und Bestseller ansehen"
 
-#: lib/clothing_store_web/live/product_live/import.ex:165
-#, elixir-autogen, elixir-format
-msgid "Choose a .csv file"
-msgstr "Wählen Sie eine .csv-Datei"
-
-#: lib/clothing_store_web/live/product_live/import.ex:133
+#: lib/clothing_store_web/controllers/product_import_controller.ex:48
 #, elixir-autogen, elixir-format
 msgid "Choose a CSV file first"
 msgstr "Wählen Sie zuerst eine CSV-Datei"
@@ -417,11 +412,6 @@ msgstr "Wählen Sie zuerst eine CSV-Datei"
 #, elixir-autogen, elixir-format
 msgid "Choose a new password of at least 12 characters."
 msgstr "Wählen Sie ein neues Passwort mit mindestens 12 Zeichen."
-
-#: lib/clothing_store_web/live/product_live/import.ex:166
-#, elixir-autogen, elixir-format
-msgid "Choose one file"
-msgstr "Wählen Sie eine einzige Datei"
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:123
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:225
@@ -432,8 +422,8 @@ msgstr "Filter zurücksetzen"
 #: lib/clothing_store_web/components/core_components.ex:107
 #: lib/clothing_store_web/components/core_components.ex:942
 #: lib/clothing_store_web/components/core_components.ex:943
-#: lib/clothing_store_web/components/layouts.ex:128
-#: lib/clothing_store_web/components/layouts.ex:129
+#: lib/clothing_store_web/components/layouts.ex:138
+#: lib/clothing_store_web/components/layouts.ex:139
 #, elixir-autogen, elixir-format
 msgid "Close"
 msgstr "Schließen"
@@ -485,7 +475,7 @@ msgstr "Wird bestätigt..."
 msgid "Current password"
 msgstr "Aktuelles Passwort"
 
-#: lib/clothing_store_web/components/layouts.ex:193
+#: lib/clothing_store_web/components/layouts.ex:203
 #: lib/clothing_store_web/components/layouts/app.html.heex:40
 #: lib/clothing_store_web/components/layouts/root.html.heex:16
 #: lib/clothing_store_web/components/layouts/root.html.heex:28
@@ -522,7 +512,7 @@ msgstr "%{title} löschen?"
 msgid "Demo"
 msgstr "Demo"
 
-#: lib/clothing_store_web/components/layouts/app.html.heex:90
+#: lib/clothing_store_web/components/layouts/app.html.heex:96
 #, elixir-autogen, elixir-format
 msgid "Demo info"
 msgstr "Demo-Info"
@@ -530,7 +520,7 @@ msgstr "Demo-Info"
 #: lib/clothing_store_web/components/product_components.ex:135
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:289
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:140
-#: lib/clothing_store_web/live/product_live/form.ex:276
+#: lib/clothing_store_web/live/product_live/form.ex:285
 #, elixir-autogen, elixir-format
 msgid "Description"
 msgstr "Beschreibung"
@@ -573,13 +563,13 @@ msgstr "Produkt bearbeiten"
 msgid "Edit a product or wait a few minutes for the next simulated sale."
 msgstr "Bearbeiten Sie ein Produkt oder warten Sie ein paar Minuten auf den nächsten simulierten Verkauf."
 
-#: lib/clothing_store_web/controllers/product_controller.ex:52
+#: lib/clothing_store_web/controllers/product_controller.ex:53
 #: lib/clothing_store_web/live/product_live/form.ex:125
 #, elixir-autogen, elixir-format
 msgid "Edit product"
 msgstr "Produkt bearbeiten"
 
-#: lib/clothing_store_web/controllers/product_html.ex:60
+#: lib/clothing_store_web/controllers/product_html.ex:66
 #, elixir-autogen, elixir-format
 msgid "Edited"
 msgstr "Bearbeitet"
@@ -638,7 +628,7 @@ msgstr "Mittel"
 msgid "February"
 msgstr "Februar"
 
-#: lib/clothing_store_web/components/layouts.ex:150
+#: lib/clothing_store_web/components/layouts.ex:160
 #, elixir-autogen, elixir-format
 msgid "Filter the inventory by category, price, stock and tags"
 msgstr "Das Inventar nach Kategorie, Preis, Bestand und Tags filtern"
@@ -715,7 +705,7 @@ msgstr "Wenn Ihre E-Mail-Adresse in unserem System ist und noch nicht bestätigt
 msgid "If your email is in our system, you will receive instructions to reset your password shortly."
 msgstr "Wenn Ihre E-Mail-Adresse in unserem System ist, erhalten Sie in Kürze Anweisungen zum Zurücksetzen Ihres Passworts."
 
-#: lib/clothing_store_web/live/product_live/import.ex:70
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "Import"
 msgstr "Importieren"
@@ -725,22 +715,18 @@ msgstr "Importieren"
 msgid "Import CSV"
 msgstr "CSV importieren"
 
-#: lib/clothing_store_web/components/layouts.ex:196
-#: lib/clothing_store_web/live/product_live/import.ex:21
-#: lib/clothing_store_web/live/product_live/import.ex:116
+#: lib/clothing_store_web/components/layouts.ex:206
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:4
+#: lib/clothing_store_web/controllers/product_import_controller.ex:29
+#: lib/clothing_store_web/live/product_live/import.ex:12
 #, elixir-autogen, elixir-format
 msgid "Import products"
 msgstr "Produkte importieren"
 
-#: lib/clothing_store_web/live/product_live/import.ex:83
+#: lib/clothing_store_web/controllers/product_import_controller.ex:19
 #, elixir-autogen, elixir-format
 msgid "Imported: %{created} added, %{updated} updated."
 msgstr "Importiert: %{created} hinzugefügt, %{updated} aktualisiert."
-
-#: lib/clothing_store_web/live/product_live/import.ex:68
-#, elixir-autogen, elixir-format
-msgid "Importing..."
-msgstr "Wird importiert..."
 
 #: lib/clothing_store_web/components/sales_components.ex:125
 #: lib/clothing_store_web/components/shop_components.ex:25
@@ -759,17 +745,17 @@ msgstr "Nur auf Lager"
 msgid "Increase stock"
 msgstr "Bestand erhöhen"
 
-#: lib/clothing_store_web/controllers/user_session_controller.ex:31
+#: lib/clothing_store_web/controllers/user_session_controller.ex:30
 #, elixir-autogen, elixir-format
 msgid "Invalid email or password"
 msgstr "Ungültige E-Mail-Adresse oder ungültiges Passwort"
 
-#: lib/clothing_store_web/components/layouts.ex:194
+#: lib/clothing_store_web/components/layouts.ex:204
 #: lib/clothing_store_web/components/layouts/app.html.heex:43
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:2
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:2
 #: lib/clothing_store_web/controllers/product_html/new.html.heex:2
 #: lib/clothing_store_web/live/product_live/form.ex:108
-#: lib/clothing_store_web/live/product_live/import.ex:19
 #: lib/clothing_store_web/live/product_live/inventory.ex:21
 #, elixir-autogen, elixir-format
 msgid "Inventory"
@@ -785,12 +771,12 @@ msgstr "Januar"
 msgid "July"
 msgstr "Juli"
 
-#: lib/clothing_store_web/components/layouts.ex:213
+#: lib/clothing_store_web/components/layouts.ex:223
 #, elixir-autogen, elixir-format
 msgid "Jump to a page"
 msgstr "Zu einer Seite springen"
 
-#: lib/clothing_store_web/components/layouts.ex:226
+#: lib/clothing_store_web/components/layouts.ex:236
 #, elixir-autogen, elixir-format
 msgid "Jump to a page or search products"
 msgstr "Zu einer Seite springen oder Produkte suchen"
@@ -805,12 +791,12 @@ msgstr "Juni"
 msgid "Keep me logged in"
 msgstr "Angemeldet bleiben"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:109
+#: lib/clothing_store_web/controllers/product_controller.ex:113
 #, elixir-autogen, elixir-format
 msgid "Label: %{title}"
 msgstr "Etikett: %{title}"
 
-#: lib/clothing_store_web/components/layouts.ex:77
+#: lib/clothing_store_web/components/layouts.ex:80
 #, elixir-autogen, elixir-format
 msgid "Language"
 msgstr "Sprache"
@@ -832,7 +818,7 @@ msgstr "Letzter Monat: %{value}"
 msgid "Layout"
 msgstr "Ansicht"
 
-#: lib/clothing_store_web/live/product_live/import.ex:102
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:61
 #, elixir-autogen, elixir-format
 msgid "Line %{line}: "
 msgstr "Zeile %{line}: "
@@ -857,7 +843,7 @@ msgstr "Live: Änderungen anderer Besucher erscheinen hier sofort."
 msgid "Load more"
 msgstr "Mehr laden"
 
-#: lib/clothing_store_web/components/layouts/app.html.heex:110
+#: lib/clothing_store_web/components/layouts/app.html.heex:116
 #: lib/clothing_store_web/live/user_login_live.ex:8
 #: lib/clothing_store_web/live/user_login_live.ex:71
 #: lib/clothing_store_web/live/user_login_live.ex:97
@@ -865,12 +851,12 @@ msgstr "Mehr laden"
 msgid "Log in"
 msgstr "Anmelden"
 
-#: lib/clothing_store_web/components/layouts/app.html.heex:99
+#: lib/clothing_store_web/components/layouts/app.html.heex:105
 #, elixir-autogen, elixir-format
 msgid "Log out"
 msgstr "Abmelden"
 
-#: lib/clothing_store_web/controllers/user_session_controller.ex:55
+#: lib/clothing_store_web/controllers/user_session_controller.ex:56
 #, elixir-autogen, elixir-format
 msgid "Logged out successfully."
 msgstr "Erfolgreich abgemeldet."
@@ -880,7 +866,7 @@ msgstr "Erfolgreich abgemeldet."
 msgid "Low or out of stock only"
 msgstr "Nur niedriger oder kein Bestand"
 
-#: lib/clothing_store_web/components/layouts.ex:197
+#: lib/clothing_store_web/components/layouts.ex:207
 #: lib/clothing_store_web/controllers/product_html.ex:35
 #, elixir-autogen, elixir-format
 msgid "Low stock"
@@ -948,7 +934,7 @@ msgstr "Monat"
 msgid "Monthly report for %{month}, printed %{date}."
 msgstr "Monatsbericht für %{month}, gedruckt am %{date}."
 
-#: lib/clothing_store_web/controllers/product_html.ex:76
+#: lib/clothing_store_web/controllers/product_html.ex:82
 #, elixir-autogen, elixir-format
 msgid "Name: A to Z"
 msgstr "Name: A bis Z"
@@ -965,7 +951,7 @@ msgstr "Neues Produkt"
 msgid "New password"
 msgstr "Neues Passwort"
 
-#: lib/clothing_store_web/components/layouts.ex:195
+#: lib/clothing_store_web/components/layouts.ex:205
 #: lib/clothing_store_web/controllers/product_controller.ex:33
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:19
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:236
@@ -986,7 +972,7 @@ msgstr "Neues Produkt:"
 msgid "New product: %{title}"
 msgstr "Neues Produkt: %{title}"
 
-#: lib/clothing_store_web/controllers/product_html.ex:71
+#: lib/clothing_store_web/controllers/product_html.ex:77
 #: lib/clothing_store_web/live/shop_live/index.ex:115
 #, elixir-autogen, elixir-format
 msgid "Newest first"
@@ -1069,7 +1055,7 @@ msgstr "Noch keine Transaktionen"
 msgid "Nothing has happened yet"
 msgstr "Bisher ist nichts passiert"
 
-#: lib/clothing_store_web/live/product_live/import.ex:99
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:58
 #, elixir-autogen, elixir-format
 msgid "Nothing was imported. Please fix these rows:"
 msgstr "Es wurde nichts importiert. Bitte korrigieren Sie diese Zeilen:"
@@ -1089,11 +1075,6 @@ msgstr "Oktober"
 msgid "Off"
 msgstr "Aus"
 
-#: lib/clothing_store_web/live/product_live/import.ex:88
-#, elixir-autogen, elixir-format
-msgid "Open the inventory"
-msgstr "Inventar öffnen"
-
 #: lib/clothing_store_web/components/sales_components.ex:74
 #, elixir-autogen, elixir-format
 msgid "Other"
@@ -1110,7 +1091,7 @@ msgstr "Nicht auf Lager"
 msgid "Page not found"
 msgstr "Seite nicht gefunden"
 
-#: lib/clothing_store_web/components/layouts.ex:220
+#: lib/clothing_store_web/components/layouts.ex:230
 #, elixir-autogen, elixir-format
 msgid "Page or product"
 msgstr "Seite oder Produkt"
@@ -1142,7 +1123,7 @@ msgid "Percent off"
 msgstr "Rabatt in Prozent"
 
 #: lib/clothing_store_web/components/product_components.ex:144
-#: lib/clothing_store_web/live/product_live/form.ex:277
+#: lib/clothing_store_web/live/product_live/form.ex:286
 #, elixir-autogen, elixir-format
 msgid "Photo"
 msgstr "Foto"
@@ -1177,7 +1158,7 @@ msgstr "Vorherige Seite"
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:192
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:251
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:30
-#: lib/clothing_store_web/live/product_live/form.ex:273
+#: lib/clothing_store_web/live/product_live/form.ex:282
 #, elixir-autogen, elixir-format
 msgid "Price"
 msgstr "Preis"
@@ -1187,13 +1168,13 @@ msgstr "Preis"
 msgid "Price history"
 msgstr "Preisverlauf"
 
-#: lib/clothing_store_web/controllers/product_html.ex:73
+#: lib/clothing_store_web/controllers/product_html.ex:79
 #: lib/clothing_store_web/live/shop_live/index.ex:117
 #, elixir-autogen, elixir-format
 msgid "Price: high to low"
 msgstr "Preis: absteigend"
 
-#: lib/clothing_store_web/controllers/product_html.ex:72
+#: lib/clothing_store_web/controllers/product_html.ex:78
 #: lib/clothing_store_web/live/shop_live/index.ex:116
 #, elixir-autogen, elixir-format
 msgid "Price: low to high"
@@ -1219,7 +1200,7 @@ msgstr "Bericht drucken"
 msgid "Printable label"
 msgstr "Druckbares Etikett"
 
-#: lib/clothing_store_web/components/layouts.ex:329
+#: lib/clothing_store_web/components/layouts.ex:339
 #: lib/clothing_store_web/controllers/page_controller.ex:22
 #, elixir-autogen, elixir-format
 msgid "Privacy"
@@ -1252,12 +1233,12 @@ msgstr "Produkt erfolgreich erstellt."
 msgid "Product dashboard"
 msgstr "Produkt-Dashboard"
 
-#: lib/clothing_store_web/components/layouts.ex:364
+#: lib/clothing_store_web/components/layouts.ex:374
 #, elixir-autogen, elixir-format
 msgid "Product photos from Pexels and StockSnap."
 msgstr "Produktfotos von Pexels und StockSnap."
 
-#: lib/clothing_store_web/controllers/product_controller.ex:46
+#: lib/clothing_store_web/controllers/product_controller.ex:47
 #, elixir-autogen, elixir-format
 msgid "Product updated successfully."
 msgstr "Produkt erfolgreich aktualisiert."
@@ -1268,7 +1249,7 @@ msgstr "Produkt erfolgreich aktualisiert."
 msgid "Products"
 msgstr "Produkte"
 
-#: lib/clothing_store_web/components/layouts.ex:301
+#: lib/clothing_store_web/components/layouts.ex:311
 #, elixir-autogen, elixir-format
 msgid "Project"
 msgstr "Projekt"
@@ -1344,12 +1325,12 @@ msgstr "Wird zurückgesetzt..."
 msgid "Restock +%{amount}"
 msgstr "Aufstocken +%{amount}"
 
-#: lib/clothing_store_web/controllers/product_html.ex:61
+#: lib/clothing_store_web/controllers/product_html.ex:67
 #, elixir-autogen, elixir-format
 msgid "Restocked"
 msgstr "Aufgestockt"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:122
+#: lib/clothing_store_web/controllers/product_controller.ex:126
 #, elixir-autogen, elixir-format
 msgid "Restocked: %{title} now has %{stock} in stock."
 msgstr "Aufgestockt: %{title} hat jetzt %{stock} auf Lager."
@@ -1359,12 +1340,12 @@ msgstr "Aufgestockt: %{title} hat jetzt %{stock} auf Lager."
 msgid "Restore these details"
 msgstr "Diese Angaben wiederherstellen"
 
-#: lib/clothing_store_web/controllers/product_html.ex:62
+#: lib/clothing_store_web/controllers/product_html.ex:68
 #, elixir-autogen, elixir-format
 msgid "Restored after a delete"
 msgstr "Nach dem Löschen wiederhergestellt"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:94
+#: lib/clothing_store_web/controllers/product_controller.ex:98
 #, elixir-autogen, elixir-format
 msgid "Restored the earlier details of %{title}."
 msgstr "Die früheren Angaben von %{title} wurden wiederhergestellt."
@@ -1473,7 +1454,7 @@ msgstr "Scheduler"
 msgid "Search"
 msgstr "Suche"
 
-#: lib/clothing_store_web/components/layouts.ex:260
+#: lib/clothing_store_web/components/layouts.ex:270
 #, elixir-autogen, elixir-format
 msgid "Search products for"
 msgstr "Produkte suchen nach"
@@ -1499,7 +1480,7 @@ msgstr "Wird gesendet..."
 msgid "September"
 msgstr "September"
 
-#: lib/clothing_store_web/components/layouts.ex:205
+#: lib/clothing_store_web/components/layouts.ex:215
 #: lib/clothing_store_web/live/user_settings_live.ex:161
 #, elixir-autogen, elixir-format
 msgid "Settings"
@@ -1579,12 +1560,12 @@ msgstr "Sortieren nach"
 msgid "Source code of this project"
 msgstr "Quellcode dieses Projekts"
 
-#: lib/clothing_store_web/components/layouts.ex:178
+#: lib/clothing_store_web/components/layouts.ex:188
 #, elixir-autogen, elixir-format
 msgid "Start exploring"
 msgstr "Jetzt entdecken"
 
-#: lib/clothing_store_web/components/layouts.ex:202
+#: lib/clothing_store_web/components/layouts.ex:212
 #: lib/clothing_store_web/components/layouts/app.html.heex:52
 #: lib/clothing_store_web/live/statistics_live.ex:19
 #, elixir-autogen, elixir-format
@@ -1596,7 +1577,7 @@ msgstr "Statistik"
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:195
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:252
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:52
-#: lib/clothing_store_web/live/product_live/form.ex:274
+#: lib/clothing_store_web/live/product_live/form.ex:283
 #, elixir-autogen, elixir-format
 msgid "Stock"
 msgstr "Bestand"
@@ -1606,12 +1587,12 @@ msgstr "Bestand"
 msgid "Stock per size"
 msgstr "Bestand pro Größe"
 
-#: lib/clothing_store_web/controllers/product_html.ex:75
+#: lib/clothing_store_web/controllers/product_html.ex:81
 #, elixir-autogen, elixir-format
 msgid "Stock: high to low"
 msgstr "Bestand: absteigend"
 
-#: lib/clothing_store_web/controllers/product_html.ex:74
+#: lib/clothing_store_web/controllers/product_html.ex:80
 #, elixir-autogen, elixir-format
 msgid "Stock: low to high"
 msgstr "Bestand: aufsteigend"
@@ -1637,8 +1618,8 @@ msgstr "Empfohlene Nachbestellung: %{reorder}, genug für weitere %{days} Tage w
 msgid "System"
 msgstr "System"
 
-#: lib/clothing_store_web/components/layouts.ex:204
-#: lib/clothing_store_web/components/layouts.ex:325
+#: lib/clothing_store_web/components/layouts.ex:214
+#: lib/clothing_store_web/components/layouts.ex:335
 #, elixir-autogen, elixir-format
 msgid "System status"
 msgstr "Systemstatus"
@@ -1649,23 +1630,23 @@ msgstr "Systemstatus"
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:186
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:283
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:114
-#: lib/clothing_store_web/live/product_live/form.ex:275
+#: lib/clothing_store_web/live/product_live/form.ex:284
 #, elixir-autogen, elixir-format
 msgid "Tags"
 msgstr "Tags"
 
-#: lib/clothing_store_web/components/layouts.ex:332
+#: lib/clothing_store_web/components/layouts.ex:342
 #: lib/clothing_store_web/controllers/page_controller.ex:27
 #, elixir-autogen, elixir-format
 msgid "Terms of use"
 msgstr "Nutzungsbedingungen"
 
-#: lib/clothing_store_web/controllers/product_controller.ex:81
+#: lib/clothing_store_web/controllers/product_controller.ex:85
 #, elixir-autogen, elixir-format
 msgid "That product can't be restored any more."
 msgstr "Dieses Produkt kann nicht mehr wiederhergestellt werden."
 
-#: lib/clothing_store_web/controllers/product_controller.ex:100
+#: lib/clothing_store_web/controllers/product_controller.ex:104
 #, elixir-autogen, elixir-format
 msgid "That version can't be restored."
 msgstr "Diese Version kann nicht wiederhergestellt werden."
@@ -1675,7 +1656,7 @@ msgstr "Diese Version kann nicht wiederhergestellt werden."
 msgid "The Erlang VM behind this demo, live. Every number updates once a second over the same LiveView connection the dashboard uses."
 msgstr "Die Erlang-VM hinter dieser Demo, live. Jede Zahl wird einmal pro Sekunde über dieselbe LiveView-Verbindung aktualisiert, die auch das Dashboard nutzt."
 
-#: lib/clothing_store_web/controllers/product_controller.ex:76
+#: lib/clothing_store_web/controllers/product_controller.ex:80
 #, elixir-autogen, elixir-format
 msgid "The catalogue is full, so the product can't come back."
 msgstr "Der Katalog ist voll, daher kann das Produkt nicht zurückkehren."
@@ -1685,7 +1666,7 @@ msgstr "Der Katalog ist voll, daher kann das Produkt nicht zurückkehren."
 msgid "The demo account isn't available right now."
 msgstr "Das Demokonto ist gerade nicht verfügbar."
 
-#: lib/clothing_store_web/controllers/user_session_controller.ex:47
+#: lib/clothing_store_web/controllers/user_session_controller.ex:48
 #, elixir-autogen, elixir-format
 msgid "The demo account isn't available right now. Please try again later."
 msgstr "Das Demokonto ist gerade nicht verfügbar. Bitte versuchen Sie es später erneut."
@@ -1695,22 +1676,17 @@ msgstr "Das Demokonto ist gerade nicht verfügbar. Bitte versuchen Sie es späte
 msgid "The demo is limited to %{max} products"
 msgstr "Die Demo ist auf %{max} Produkte begrenzt"
 
-#: lib/clothing_store_web/live/product_live/import.ex:167
-#, elixir-autogen, elixir-format
-msgid "The file can't be uploaded"
-msgstr "Die Datei kann nicht hochgeladen werden"
-
-#: lib/clothing_store_web/live/product_live/import.ex:163
+#: lib/clothing_store_web/controllers/product_import_controller.ex:42
 #, elixir-autogen, elixir-format
 msgid "The file is larger than %{kb} KB"
 msgstr "Die Datei ist größer als %{kb} KB"
 
-#: lib/clothing_store_web/live/product_live/import.ex:153
+#: lib/clothing_store_web/controllers/product_import_controller.ex:63
 #, elixir-autogen, elixir-format
 msgid "The first line must name the columns, including id or title"
 msgstr "Die erste Zeile muss die Spalten benennen, einschließlich id oder title"
 
-#: lib/clothing_store_web/live/product_live/import.ex:30
+#: lib/clothing_store_web/controllers/product_html/import_form.html.heex:13
 #, elixir-autogen, elixir-format
 msgid "The first line names the columns:"
 msgstr "Die erste Zeile benennt die Spalten:"
@@ -1751,29 +1727,29 @@ msgstr "Die Produkte dieses Verkaufs wurden gelöscht."
 msgid "The total of the sizes below"
 msgstr "Die Summe der Größen unten"
 
-#: lib/clothing_store_web/components/layouts.ex:63
+#: lib/clothing_store_web/components/layouts.ex:65
 #, elixir-autogen, elixir-format
 msgid "Theme"
 msgstr "Design"
 
-#: lib/clothing_store_web/components/layouts.ex:58
+#: lib/clothing_store_web/components/layouts.ex:60
 #, elixir-autogen, elixir-format
 msgid "Theme: dark"
 msgstr "Design: dunkel"
 
-#: lib/clothing_store_web/components/layouts.ex:54
-#: lib/clothing_store_web/components/layouts.ex:55
 #: lib/clothing_store_web/components/layouts.ex:56
+#: lib/clothing_store_web/components/layouts.ex:57
+#: lib/clothing_store_web/components/layouts.ex:58
 #, elixir-autogen, elixir-format
 msgid "Theme: follows the system"
 msgstr "Design: wie System"
 
-#: lib/clothing_store_web/components/layouts.ex:57
+#: lib/clothing_store_web/components/layouts.ex:59
 #, elixir-autogen, elixir-format
 msgid "Theme: light"
 msgstr "Design: hell"
 
-#: lib/clothing_store_web/components/layouts.ex:141
+#: lib/clothing_store_web/components/layouts.ex:151
 #, elixir-autogen, elixir-format
 msgid "This is a manager dashboard for a clothing store, built as a portfolio project with Elixir and Phoenix LiveView. Everything here is sample data, so go ahead and try:"
 msgstr "Dies ist ein Manager-Dashboard für ein Bekleidungsgeschäft, entwickelt als Portfolio-Projekt mit Elixir und Phoenix LiveView. Alles hier sind Beispieldaten, probieren Sie also ruhig aus:"
@@ -1783,7 +1759,7 @@ msgstr "Dies ist ein Manager-Dashboard für ein Bekleidungsgeschäft, entwickelt
 msgid "This is the shared demo account, so its e-mail and password can't be changed."
 msgstr "Dies ist das gemeinsame Demokonto, daher können E-Mail-Adresse und Passwort nicht geändert werden."
 
-#: lib/clothing_store_web/live/product_live/import.ex:156
+#: lib/clothing_store_web/controllers/product_import_controller.ex:66
 #, elixir-autogen, elixir-format
 msgid "This isn't a readable CSV file"
 msgstr "Dies ist keine lesbare CSV-Datei"
@@ -1799,7 +1775,7 @@ msgid "This month (%{month})"
 msgstr "Dieser Monat (%{month})"
 
 #: lib/clothing_store_web/components/product_components.ex:127
-#: lib/clothing_store_web/live/product_live/form.ex:271
+#: lib/clothing_store_web/live/product_live/form.ex:280
 #, elixir-autogen, elixir-format
 msgid "Title"
 msgstr "Titel"
@@ -1820,7 +1796,7 @@ msgstr "Menü umschalten"
 msgid "Total"
 msgstr "Gesamt"
 
-#: lib/clothing_store_web/components/layouts.ex:199
+#: lib/clothing_store_web/components/layouts.ex:209
 #: lib/clothing_store_web/components/layouts/app.html.heex:46
 #: lib/clothing_store_web/live/transactions_live.ex:21
 #: lib/clothing_store_web/live/transactions_live.html.heex:2
@@ -1843,7 +1819,7 @@ msgstr "Versuchen Sie eine größere Preisspanne, eine andere Kategorie oder wen
 msgid "Try the dashboard with the shared demo account: add, edit and delete anything. The data resets every night."
 msgstr "Testen Sie das Dashboard mit dem gemeinsamen Demokonto: Sie können alles hinzufügen, bearbeiten und löschen. Die Daten werden jede Nacht zurückgesetzt."
 
-#: lib/clothing_store_web/components/layouts.ex:175
+#: lib/clothing_store_web/components/layouts.ex:185
 #: lib/clothing_store_web/live/user_login_live.ex:27
 #, elixir-autogen, elixir-format
 msgid "Try the demo"
@@ -1925,22 +1901,22 @@ msgstr "Schwach"
 msgid "Welcome back!"
 msgstr "Willkommen zurück!"
 
-#: lib/clothing_store_web/components/layouts.ex:138
+#: lib/clothing_store_web/components/layouts.ex:148
 #, elixir-autogen, elixir-format
 msgid "Welcome to the demo"
 msgstr "Willkommen in der Demo"
 
-#: lib/clothing_store_web/controllers/user_session_controller.ex:41
+#: lib/clothing_store_web/controllers/user_session_controller.ex:42
 #, elixir-autogen, elixir-format
 msgid "Welcome to the demo! Data resets every night."
 msgstr "Willkommen in der Demo! Die Daten werden jede Nacht zurückgesetzt."
 
-#: lib/clothing_store_web/components/layouts.ex:315
+#: lib/clothing_store_web/components/layouts.ex:325
 #, elixir-autogen, elixir-format
 msgid "What can I try here?"
 msgstr "Was kann ich hier ausprobieren?"
 
-#: lib/clothing_store_web/components/layouts/app.html.heex:87
+#: lib/clothing_store_web/components/layouts/app.html.heex:93
 #, elixir-autogen, elixir-format
 msgid "What is this demo?"
 msgstr "Was ist diese Demo?"
@@ -2051,17 +2027,17 @@ msgstr "Tags %{old} → %{new}"
 msgid "title"
 msgstr "Titel"
 
-#: lib/clothing_store_web/components/layouts.ex:266
+#: lib/clothing_store_web/components/layouts.ex:276
 #, elixir-autogen, elixir-format
 msgid "to close"
 msgstr "zum Schließen"
 
-#: lib/clothing_store_web/components/layouts.ex:265
+#: lib/clothing_store_web/components/layouts.ex:275
 #, elixir-autogen, elixir-format
 msgid "to move,"
 msgstr "zum Bewegen,"
 
-#: lib/clothing_store_web/components/layouts.ex:265
+#: lib/clothing_store_web/components/layouts.ex:275
 #, elixir-autogen, elixir-format
 msgid "to open,"
 msgstr "zum Öffnen,"
@@ -2175,7 +2151,7 @@ msgstr[1] "%{count} andere Besucher bearbeiten dieses Produkt gerade. Wenn einer
 msgid "Changed: %{fields}."
 msgstr "Geändert: %{fields}."
 
-#: lib/clothing_store_web/live/product_live/form.ex:278
+#: lib/clothing_store_web/live/product_live/form.ex:287
 #, elixir-autogen, elixir-format
 msgid "Discount"
 msgstr "Rabatt"
@@ -2201,7 +2177,7 @@ msgid "System metrics"
 msgstr "Systemmetriken"
 
 #: lib/clothing_store_web/components/product_components.ex:362
-#: lib/clothing_store_web/live/product_live/form.ex:229
+#: lib/clothing_store_web/live/product_live/form.ex:237
 #, elixir-autogen, elixir-format
 msgid "Choose a JPEG, PNG or WebP image."
 msgstr "Wählen Sie ein JPEG-, PNG- oder WebP-Bild."
@@ -2221,12 +2197,12 @@ msgstr "JPEG, PNG oder WebP, bis 8 MB. Es wird als WebP ohne Metadaten gespeiche
 msgid "Or upload a photo"
 msgstr "Oder ein Foto hochladen"
 
-#: lib/clothing_store_web/live/product_live/form.ex:235
+#: lib/clothing_store_web/live/product_live/form.ex:244
 #, elixir-autogen, elixir-format
 msgid "The demo has enough uploaded photos for today. Use a photo URL instead."
 msgstr "Die Demo hat für heute genug hochgeladene Fotos. Verwenden Sie stattdessen eine Foto-URL."
 
-#: lib/clothing_store_web/live/product_live/form.ex:237
+#: lib/clothing_store_web/live/product_live/form.ex:246
 #, elixir-autogen, elixir-format
 msgid "The photo couldn't be read as an image."
 msgstr "Das Foto konnte nicht als Bild gelesen werden."
@@ -2236,7 +2212,7 @@ msgstr "Das Foto konnte nicht als Bild gelesen werden."
 msgid "The photo couldn't be uploaded."
 msgstr "Das Foto konnte nicht hochgeladen werden."
 
-#: lib/clothing_store_web/live/product_live/form.ex:232
+#: lib/clothing_store_web/live/product_live/form.ex:241
 #, elixir-autogen, elixir-format
 msgid "The photo has too many pixels (at most 25 megapixels, fewer with 16-bit colour)."
 msgstr "Das Foto hat zu viele Pixel (höchstens 25 Megapixel, bei 16-Bit-Farbe weniger)."
@@ -2261,7 +2237,7 @@ msgstr "%{count} unterwegs"
 msgid "%{count} sold in 30 days"
 msgstr "%{count} in 30 Tagen verkauft"
 
-#: lib/clothing_store_web/live/shop_live/show.ex:29
+#: lib/clothing_store_web/live/shop_live/show.ex:35
 #, elixir-autogen, elixir-format
 msgid "%{title} is no longer available."
 msgstr "%{title} ist nicht mehr verfügbar."
@@ -2311,7 +2287,7 @@ msgstr "Geliefert"
 msgid "Enter a quantity for at least one product."
 msgstr "Bitte für mindestens ein Produkt eine Menge eingeben."
 
-#: lib/clothing_store_web/components/layouts/shop.html.heex:32
+#: lib/clothing_store_web/components/layouts/shop.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Manage the shop"
 msgstr "Shop verwalten"
@@ -2346,7 +2322,7 @@ msgstr "Nur noch %{count}"
 msgid "Open the shop"
 msgstr "Shop öffnen"
 
-#: lib/clothing_store_web/components/layouts.ex:152
+#: lib/clothing_store_web/components/layouts.ex:162
 #, elixir-autogen, elixir-format
 msgid "Open the shop in a second window and watch your edits appear there live"
 msgstr "Den Shop in einem zweiten Fenster öffnen und Änderungen dort live sehen"
@@ -2376,7 +2352,7 @@ msgstr "Bestellung #%{id} wurde geliefert und dem Bestand hinzugefügt."
 msgid "Order #%{id} was placed."
 msgstr "Bestellung #%{id} wurde aufgegeben."
 
-#: lib/clothing_store_web/components/layouts.ex:201
+#: lib/clothing_store_web/components/layouts.ex:211
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:102
 #: lib/clothing_store_web/live/purchase_order_live/index.ex:45
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:17
@@ -2385,7 +2361,7 @@ msgstr "Bestellung #%{id} wurde aufgegeben."
 msgid "Order new stock"
 msgstr "Ware nachbestellen"
 
-#: lib/clothing_store_web/components/layouts.ex:153
+#: lib/clothing_store_web/components/layouts.ex:163
 #, elixir-autogen, elixir-format
 msgid "Order new stock and book the delivery"
 msgstr "Ware nachbestellen und die Lieferung buchen"
@@ -2410,7 +2386,7 @@ msgstr "Andere Produkte"
 msgid "Place the order"
 msgstr "Bestellung aufgeben"
 
-#: lib/clothing_store_web/components/layouts.ex:200
+#: lib/clothing_store_web/components/layouts.ex:210
 #: lib/clothing_store_web/live/purchase_order_live/index.ex:21
 #: lib/clothing_store_web/live/purchase_order_live/index.ex:39
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:26
@@ -2418,8 +2394,8 @@ msgstr "Bestellung aufgeben"
 msgid "Purchase orders"
 msgstr "Nachbestellungen"
 
-#: lib/clothing_store_web/components/layouts.ex:206
-#: lib/clothing_store_web/components/layouts.ex:320
+#: lib/clothing_store_web/components/layouts.ex:216
+#: lib/clothing_store_web/components/layouts.ex:330
 #: lib/clothing_store_web/components/layouts/app.html.heex:70
 #: lib/clothing_store_web/live/shop_live/index.ex:23
 #, elixir-autogen, elixir-format
@@ -2431,7 +2407,7 @@ msgstr "Shop"
 msgid "Show everything"
 msgstr "Alles anzeigen"
 
-#: lib/clothing_store_web/live/shop_live/show.ex:61
+#: lib/clothing_store_web/live/shop_live/show.ex:67
 #, elixir-autogen, elixir-format
 msgid "Sizes"
 msgstr "Größen"
@@ -2457,7 +2433,7 @@ msgid "That order was already delivered or cancelled."
 msgstr "Diese Bestellung wurde bereits geliefert oder storniert."
 
 #: lib/clothing_store_web/live/shop_live/index.ex:73
-#: lib/clothing_store_web/live/shop_live/show.ex:44
+#: lib/clothing_store_web/live/shop_live/show.ex:50
 #, elixir-autogen, elixir-format
 msgid "The collection"
 msgstr "Die Kollektion"

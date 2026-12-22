@@ -6,9 +6,15 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
 
   alias ClothingStore.Products
   alias ClothingStoreWeb.CSV
-  alias ClothingStoreWeb.ProductLive.Import
 
   setup :register_and_log_in_user
+
+  defp import_csv(conn, csv) do
+    path = Path.join(System.tmp_dir!(), "import-#{System.unique_integer([:positive])}.csv")
+    File.write!(path, csv)
+    on_exit(fn -> File.rm(path) end)
+    post(conn, ~p"/products/import", file: %Plug.Upload{path: path, filename: "products.csv"})
+  end
 
   test "CSV.decode/1 reads what CSV.encode/1 writes" do
     rows = [
@@ -24,7 +30,7 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
     assert CSV.decode(~s("open)) == :error
   end
 
-  test "an export can be edited and imported back" do
+  test "an export can be edited and imported back", %{conn: conn} do
     product = product_fixture(title: "Linen shirt", stock: 3)
 
     csv =
@@ -34,7 +40,9 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
         [nil, "=Wool coat", "Coats", "", "199", 4]
       ])
 
-    assert Import.import_csv(csv) == {:ok, %{created: 1, updated: 1}}
+    conn = import_csv(conn, csv)
+    assert redirected_to(conn) == ~p"/products"
+    assert Phoenix.Flash.get(conn.assigns.flash, :info) == "Imported: 1 added, 1 updated."
     assert %{stock: 12, tags: ["summer", "linen"]} = Products.get_product!(product.id)
 
     assert [%{title: "=Wool coat", photo: "/images/logo.svg"}] =
@@ -67,11 +75,11 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
     end
   end
 
-  test "one invalid row imports nothing and names the line" do
+  test "one invalid row imports nothing and names the line", %{conn: conn} do
     csv = "title,category,price,stock\nGood,Shirts,10,1\nBad,Shirts,-5,1\n"
 
-    assert {:error, [{3, message}]} = Import.import_csv(csv)
-    assert message =~ "price must be greater than or equal to 0"
+    html = conn |> import_csv(csv) |> html_response(200)
+    assert html =~ "Line 3: price must be greater than or equal to 0"
     assert Products.list_products(%{"q" => "Good"}) == []
   end
 
@@ -95,23 +103,60 @@ defmodule ClothingStoreWeb.ProductImportLiveTest do
     refute_received {_event, _product}
   end
 
-  test "files without usable columns are refused" do
-    assert {:error, [{1, _}]} = Import.import_csv("foo,bar\n1,2\n")
-    assert {:error, [{1, _}]} = Import.import_csv(~s("broken))
+  test "files that can't be used are refused", %{conn: conn} do
+    for {csv, message} <- [
+          {"foo,bar\n1,2\n", "The first line must name the columns"},
+          {~s("broken), "a readable CSV file"},
+          {"title\nBad\0\n", "a readable CSV file"},
+          {"title\n" <> String.duplicate("x", 100_000), "larger than 100 KB"}
+        ],
+        do: assert(conn |> import_csv(csv) |> html_response(200) =~ message)
+
+    html = conn |> post(~p"/products/import", %{}) |> html_response(200)
+    assert html =~ "Choose a CSV file first"
   end
 
-  test "the page imports an uploaded file", %{conn: conn} do
+  test "the page posts the file", %{conn: conn} do
     {:ok, lv, _html} = live(conn, ~p"/products/import")
 
-    file =
-      file_input(lv, "#import-form", :csv, [
-        %{name: "products.csv", content: "title,category,price,stock\nCanvas tote,Bags,24.90,5\n"}
+    assert has_element?(
+             lv,
+             ~s(#import-form[action="/products/import"][enctype="multipart/form-data"] input[type=file][name=file])
+           )
+  end
+
+  test "open pages hear about an import once and show it", %{conn: conn} do
+    product = product_fixture(title: "Linen shirt")
+
+    pages =
+      for path <- [
+            ~p"/",
+            ~p"/products",
+            ~p"/products/#{product}",
+            ~p"/shop",
+            ~p"/shop/#{product}"
+          ] do
+        {:ok, lv, _html} = live(conn, path)
+        lv
+      end
+
+    {:ok, form, _html} = live(conn, ~p"/products/#{product}/edit")
+    others = for path <- [~p"/statistics", ~p"/transactions"], do: live(conn, path)
+    Phoenix.PubSub.subscribe(ClothingStore.PubSub, "products")
+
+    {:ok, _} =
+      Products.Import.import_products([
+        %{"id" => to_string(product.id), "title" => "Wool shirt"},
+        %{"id" => to_string(product.id), "title" => "Silk shirt"},
+        %{"title" => "Canvas tote", "category" => "Bags", "price" => "10", "stock" => "1"}
       ])
 
-    render_upload(file, "products.csv")
-    html = lv |> form("#import-form") |> render_submit()
-
-    assert html =~ "1 added, 0 updated"
-    assert [_] = Products.list_products(%{"q" => "Canvas tote"})
+    id = product.id
+    assert_receive {:products_saved, [%{id: ^id}, %{id: ^id}, _new]}
+    refute_received {_event, %{id: ^id}}
+    for lv <- pages, do: assert(render(lv) =~ "Silk shirt")
+    assert hd(pages) |> render() =~ "Canvas tote"
+    assert has_element?(form, "#newer-version", "Title")
+    for {:ok, lv, _html} <- others, do: assert(render(lv))
   end
 end

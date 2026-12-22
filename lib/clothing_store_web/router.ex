@@ -60,7 +60,7 @@ defmodule ClothingStoreWeb.Router do
         {ClothingStoreWeb.Presence, :track}
       ] do
       live "/", ProductLive.Index, :index
-      # the forms validate live and then post to ProductController, which nginx rate-limits
+      # the forms validate live and then post to a controller, which nginx rate-limits
       live "/products/new", ProductLive.Form, :new
       live "/products/import", ProductLive.Import, :new
       live "/products/:id/edit", ProductLive.Form, :edit
@@ -78,6 +78,7 @@ defmodule ClothingStoreWeb.Router do
     get "/transactions.csv", PageController, :transactions_csv
     get "/inventory.csv", ProductController, :export
 
+    post "/products/import", ProductImportController, :create
     resources "/products", ProductController, only: [:create, :update, :delete]
     post "/products/:id/restock", ProductController, :restock
     get "/products/:id/label", ProductController, :label

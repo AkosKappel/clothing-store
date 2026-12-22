@@ -54,7 +54,7 @@ defmodule ClothingStoreWeb.ShopLive.Index do
     {:noreply, socket |> update(:highlighted, &MapSet.put(&1, product.id)) |> load()}
   end
 
-  # deletes and the nightly reset
+  # deletes, imports and the nightly reset
   def handle_info(_event, socket), do: {:noreply, load(socket)}
 
   # the catalogue is capped at 200 products, so it is simply read again

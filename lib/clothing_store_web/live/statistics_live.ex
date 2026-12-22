@@ -21,7 +21,7 @@ defmodule ClothingStoreWeb.StatisticsLive do
 
   @impl true
   def handle_info({event, _product}, socket)
-      when event in [:product_created, :product_updated, :product_deleted],
+      when event in [:product_created, :product_updated, :product_deleted, :products_saved],
       do: {:noreply, load(socket)}
 
   def handle_info(:demo_reset, socket), do: {:noreply, load(socket)}

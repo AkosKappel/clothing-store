@@ -1,0 +1,66 @@
+<div class="mx-auto max-w-3xl">
+  <.back navigate={~p"/products"}>{gettext("Inventory")}</.back>
+  <.header>
+    {gettext("Import products")}
+    <:subtitle>
+      {gettext("Add or update products from a CSV file, for example an edited inventory export.")}
+    </:subtitle>
+  </.header>
+
+  <div class="card space-y-5 p-6 sm:p-8">
+    <div class="space-y-2 text-sm text-gray-700">
+      <p>
+        {gettext("The first line names the columns:")} <code class="text-xs">{Enum.join(import_columns(), ", ")}</code>. {gettext(
+          "A row with the id of an existing product updates the columns it has; every other row adds a product (without a description or photo it gets a placeholder)."
+        )}
+      </p>
+      <p>
+        {gettext("At most %{rows} rows and %{kb} KB. If any row is invalid, nothing is imported.",
+          rows: ClothingStore.Products.Import.max_rows(),
+          kb: div(import_max_bytes(), 1000)
+        )}
+      </p>
+    </div>
+
+    <.form
+      for={%{}}
+      id="import-form"
+      action={~p"/products/import"}
+      method="post"
+      multipart
+      class="space-y-4"
+    >
+      <div>
+        <label for="import-file" class="block text-sm font-semibold text-gray-800">
+          {gettext("CSV file")}
+        </label>
+        <input
+          type="file"
+          id="import-file"
+          name="file"
+          accept=".csv"
+          required
+          class="mt-1.5 block w-full text-sm text-gray-700 file:mr-3 file:rounded-md file:border-0 file:bg-gray-100 file:px-3 file:py-2 file:font-semibold file:text-gray-800 hover:file:bg-gray-200"
+        />
+      </div>
+      <div class="flex justify-end gap-3 border-t border-gray-100 pt-4">
+        <.button navigate={~p"/products"} variant="secondary">{gettext("Cancel")}</.button>
+        <.button type="submit" icon="hero-arrow-up-tray">{gettext("Import")}</.button>
+      </div>
+    </.form>
+
+    <div
+      :if={@errors != []}
+      id="import-errors"
+      role="alert"
+      class="rounded-md bg-rose-50 p-4 text-sm text-rose-900 ring-1 ring-rose-600/20"
+    >
+      <p class="font-semibold">{gettext("Nothing was imported. Please fix these rows:")}</p>
+      <ul class="mt-2 list-disc space-y-1 pl-5">
+        <li :for={{line, message} <- Enum.take(@errors, 20)}>
+          {if line > 1, do: gettext("Line %{line}: ", line: line), else: ""}{message}
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>

@@ -55,6 +55,12 @@ defmodule ClothingStoreWeb.ProductHTML do
   @doc "The active filters and sort as query params, for the CSV export link."
   def export_params(filters), do: Enum.reject(filters, fn {_key, value} -> blank?(value) end)
 
+  @doc "The columns an import file may have."
+  def import_columns, do: ~w(id title category tags price stock description photo)
+
+  @doc "The largest import file."
+  def import_max_bytes, do: 100_000
+
   @doc "A heading for one entry of a product's history."
   def version_title("created"), do: gettext("Added to the catalogue")
   def version_title("updated"), do: gettext("Edited")

@@ -36,6 +36,12 @@ defmodule ClothingStoreWeb.ProductLive.Show do
   def handle_info({:product_updated, %{id: id}}, %{assigns: %{product: %{id: id}}} = socket),
     do: {:noreply, load(socket, Products.get_product!(id))}
 
+  def handle_info({:products_saved, products}, %{assigns: %{product: %{id: id}}} = socket) do
+    if Enum.any?(products, &(&1.id == id)),
+      do: {:noreply, load(socket, Products.get_product!(id))},
+      else: {:noreply, socket}
+  end
+
   def handle_info(:purchase_orders_changed, socket),
     do: {:noreply, assign(socket, forecast(socket.assigns.product))}
 

@@ -282,7 +282,12 @@ defmodule ClothingStore.Products do
   """
   def save_all(saves) do
     with {:ok, saved} <- Repo.transaction(fn -> Enum.map(saves, &save_one/1) end) do
-      for {kind, before, product} <- saved, do: announce({:ok, product}, kind, before)
+      for {kind, before, product} <- saved, do: log_event({:ok, product}, kind, before)
+
+      # one message for all of them, so open pages load once and not once per product
+      products = for {_kind, _before, product} <- saved, do: product
+      Phoenix.PubSub.broadcast(ClothingStore.PubSub, "products", {:products_saved, products})
+
       counts = Enum.frequencies_by(saved, &elem(&1, 0))
       {:ok, %{created: counts["created"] || 0, updated: counts["updated"] || 0}}
     end

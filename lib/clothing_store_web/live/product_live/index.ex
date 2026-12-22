@@ -95,6 +95,10 @@ defmodule ClothingStoreWeb.ProductLive.Index do
      |> assign(:announcement, gettext("%{title} was deleted", title: product.title))}
   end
 
+  # an import: new products appear at the top, updated ones in place
+  def handle_info({:products_saved, _products}, socket),
+    do: {:noreply, socket |> assign(total: Products.count_products()) |> reload_loaded()}
+
   def handle_info({:unhighlight, id}, socket) do
     case Map.pop(socket.assigns.highlighted, id) do
       {nil, _highlighted} ->
@@ -135,7 +139,7 @@ defmodule ClothingStoreWeb.ProductLive.Index do
     products = Products.page_products(0, max(socket.assigns.loaded, @per_page))
 
     socket
-    |> assign(loaded: 0, ids: MapSet.new())
+    |> assign(loaded: 0, ids: MapSet.new(), highlighted: %{})
     |> stream(:products, products, reset: true)
     |> track_loaded(products)
   end

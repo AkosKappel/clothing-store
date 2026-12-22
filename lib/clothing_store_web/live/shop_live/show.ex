@@ -17,6 +17,12 @@ defmodule ClothingStoreWeb.ShopLive.Show do
   def handle_info({_event, %{id: id}}, %{assigns: %{product: %{id: id}}} = socket),
     do: {:noreply, reload(socket)}
 
+  def handle_info({:products_saved, products}, socket) do
+    if Enum.any?(products, &(&1.id == socket.assigns.product.id)),
+      do: {:noreply, reload(socket)},
+      else: {:noreply, socket}
+  end
+
   def handle_info(:demo_reset, socket), do: {:noreply, reload(socket)}
   def handle_info(_event, socket), do: {:noreply, socket}
 

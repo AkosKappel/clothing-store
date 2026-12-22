@@ -48,7 +48,7 @@ It is a demo: products, prices and sales are made up, nothing is sold, and the d
 | [`lib/clothing_store/demo/`](lib/clothing_store/demo) | Nightly reset and simulated customers |
 
 - **Stock stays correct under concurrent use.** A sale checks and takes the stock in one SQL statement, an order can only be closed once, and edits carry a version number, so an old form can't overwrite newer stock.
-- **Pages read, controllers write.** LiveViews subscribe to changes and validate forms. The writes are plain POST requests, so nginx can rate-limit them.
+- **Pages read, controllers write.** LiveViews subscribe to changes and validate forms. The writes, imports included, are plain POST requests, so nginx can rate-limit them. Only photo uploads travel over the LiveView socket; they are decoded one at a time and capped.
 - **The demo is safe to share.** Everyone uses one demo account, logged in on the server so its password never reaches the browser. Its e-mail and password can't be changed, registration is off, and e-mails are only logged. An optional private owner account (`OWNER_EMAIL` / `OWNER_PASSWORD`) can open Phoenix LiveDashboard.
 
 ## Running the app
