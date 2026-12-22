@@ -38,9 +38,14 @@ defmodule ClothingStore.Products.Photos do
   end
 
   @doc "Deletes every stored upload."
+  # only the names listed in the configured directory
+  # sobelow_skip ["Traversal.FileModule"]
   def clear do
-    File.rm_rf!(dir())
-    :ok
+    # the directory stays: in production it is a mount point, which can't be removed
+    case File.ls(dir()) do
+      {:ok, files} -> Enum.each(files, &File.rm!(Path.join(dir(), &1)))
+      {:error, :enoent} -> :ok
+    end
   end
 
   # by content, not by the name or type the browser claims

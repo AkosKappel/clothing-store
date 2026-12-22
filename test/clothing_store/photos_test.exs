@@ -43,10 +43,11 @@ defmodule ClothingStore.PhotosTest do
     assert Photos.store(<<0xFF, 0xD8, 0xFF, "not really a jpeg">>) == {:error, :unreadable}
   end
 
-  test "clear/0 removes every upload" do
+  test "clear/0 removes every upload but keeps the directory" do
     {:ok, "/uploads/" <> name} = Photos.store(jpeg_with_exif(10, 10))
     assert :ok = Photos.clear()
     refute File.exists?(Path.join(Photos.dir(), name))
+    assert File.dir?(Photos.dir())
   end
 
   test "only paths store/1 makes count as uploads" do
