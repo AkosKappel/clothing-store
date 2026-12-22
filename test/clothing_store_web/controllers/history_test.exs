@@ -65,6 +65,13 @@ defmodule ClothingStoreWeb.HistoryTest do
     assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "can't be restored"
   end
 
+  test "a version id no row could have is not found", %{conn: conn} do
+    product = product_fixture()
+
+    conn = post(conn, ~p"/products/#{product}/versions/99999999999999999999/revert")
+    assert Phoenix.Flash.get(conn.assigns.flash, :error) =~ "can't be restored"
+  end
+
   test "a running discount shows the sale price everywhere", %{conn: conn} do
     today = Date.utc_today()
 

@@ -593,7 +593,7 @@ defmodule ClothingStore.Products do
 
   @doc "Puts back a version's title, description, category, price, tags and photo (not the stock)."
   def revert_to_version(%Product{} = product, version_id) do
-    with {:ok, version_id} <- Ecto.Type.cast(:id, version_id),
+    with {:ok, version_id} <- cast_id(version_id),
          %Version{snapshot: snapshot} <-
            Repo.get_by(Version, id: version_id, product_id: product.id) do
       update_product(product, Map.take(snapshot, @revertable))
