@@ -78,13 +78,14 @@ services:
       RELEASE_COOKIE: ${RELEASE_COOKIE:-}
       # the BEAM's schedulers see all host CPUs; keep them modest next to other apps
       ERL_FLAGS: "+S 2:2"
-    # the release only writes its runtime config to /tmp (RELEASE_TMP, rel/env.sh.eex)
+    # /tmp takes the release's runtime config (RELEASE_TMP, rel/env.sh.eex) and uploads in
+    # progress: photos of up to 8 MB each, silently cut short when it is full
     volumes:
       # uploaded product photos (emptied by the nightly reset)
       - uploads:/app/uploads
     read_only: true
     tmpfs:
-      - /tmp:size=16m
+      - /tmp:size=64m
     cap_drop: [ALL]
     security_opt: [no-new-privileges:true]
     networks:
