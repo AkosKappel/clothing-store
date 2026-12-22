@@ -218,7 +218,7 @@ defmodule ClothingStore.Users do
   """
   def update_user_password(user, password, attrs) do
     if Demo.locked?(user) do
-      locked_error(user, :password, &User.password_changeset(&1, attrs))
+      locked_error(user, :password, &change_user_password(&1, attrs))
     else
       changeset =
         user
@@ -371,7 +371,7 @@ defmodule ClothingStore.Users do
   """
   def reset_user_password(user, attrs) do
     if Demo.locked?(user) do
-      locked_error(user, :password, &User.password_changeset(&1, attrs))
+      locked_error(user, :password, &change_user_password(&1, attrs))
     else
       Ecto.Multi.new()
       |> Ecto.Multi.update(:user, User.password_changeset(user, attrs))

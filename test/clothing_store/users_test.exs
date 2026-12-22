@@ -524,6 +524,8 @@ defmodule ClothingStore.UsersTest do
                Users.update_user_password(user, password, %{password: "new valid password"})
 
       assert "can't be changed for the demo account" in errors_on(changeset).password
+      # refused before the costly hashing
+      refute Map.has_key?(changeset.changes, :hashed_password)
     end
 
     test "can't reset its password", %{user: user} do
