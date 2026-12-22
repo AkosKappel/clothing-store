@@ -16,25 +16,12 @@ defmodule ClothingStore.Transactions do
   """
   def page_transactions(month, page, per_page) do
     query = in_month(Transaction, month)
-    total_entries = Repo.aggregate(query, :count)
-    total_pages = max(ceil(total_entries / per_page), 1)
-    page = page |> max(1) |> min(total_pages)
 
-    entries =
-      query
-      |> order_by([t], desc: t.inserted_at, desc: t.id)
-      |> limit(^per_page)
-      |> offset(^((page - 1) * per_page))
-      |> preload(products_transactions: :product)
-      |> Repo.all()
-
-    %{
-      entries: entries,
-      page: page,
-      total_pages: total_pages,
-      total_entries: total_entries,
-      revenue: Repo.aggregate(query, :sum, :total_price) || Decimal.new(0)
-    }
+    query
+    |> order_by([t], desc: t.inserted_at, desc: t.id)
+    |> preload(products_transactions: :product)
+    |> Repo.paginate(page, per_page)
+    |> Map.put(:revenue, Repo.aggregate(query, :sum, :total_price) || Decimal.new(0))
   end
 
   @doc "Every transaction of `month` (or all when `nil`), oldest first, with line items and products."

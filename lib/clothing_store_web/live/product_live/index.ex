@@ -6,7 +6,7 @@ defmodule ClothingStoreWeb.ProductLive.Index do
   """
   use ClothingStoreWeb, :live_view
 
-  import ClothingStoreWeb.{ActivityComponents, Helpers}
+  import ClothingStoreWeb.ActivityComponents
 
   alias ClothingStore.{ActivityFeed, Products}
   alias ClothingStoreWeb.Presence

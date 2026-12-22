@@ -67,20 +67,11 @@ defmodule ClothingStore.Purchasing do
 
   @doc "One page of orders with their items: the open ones first, then the newest."
   def page_orders(page, per_page) do
-    total_entries = Repo.aggregate(Order, :count)
-    total_pages = max(ceil(total_entries / per_page), 1)
-    page = page |> max(1) |> min(total_pages)
-
-    entries =
-      from(o in Order,
-        order_by: [desc: o.status == "ordered", desc: o.inserted_at, desc: o.id],
-        limit: ^per_page,
-        offset: ^((page - 1) * per_page),
-        preload: [items: :product]
-      )
-      |> Repo.all()
-
-    %{entries: entries, page: page, total_pages: total_pages, total_entries: total_entries}
+    from(o in Order,
+      order_by: [desc: o.status == "ordered", desc: o.inserted_at, desc: o.id],
+      preload: [items: :product]
+    )
+    |> Repo.paginate(page, per_page)
   end
 
   @doc """

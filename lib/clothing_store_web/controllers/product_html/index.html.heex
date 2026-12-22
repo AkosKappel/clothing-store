@@ -163,7 +163,7 @@
   <:col :let={product} label={gettext("Product")}>
     <div class="flex items-center gap-4 sm:min-w-64">
       <img
-        src={image_link(product.photo)}
+        src={product.photo}
         alt=""
         class="size-14 shrink-0 rounded-md bg-gray-100 object-cover"
         loading="lazy"
@@ -243,7 +243,7 @@
   <:title>{@selected.title}</:title>
   <:subtitle>{gettext("Product Details")} · #{@selected.id}</:subtitle>
   <img
-    src={image_link(@selected.photo)}
+    src={@selected.photo}
     alt={@selected.title}
     class="aspect-[4/3] w-full rounded-md bg-gray-100 object-cover"
   />

@@ -123,9 +123,6 @@ defmodule ClothingStoreWeb.Helpers do
     max(score, 1)
   end
 
-  # photo is required and validated (local /images/ path or allowlisted host)
-  def image_link(image_path), do: image_path
-
   @doc """
   A `"YYYY-MM"` query param as `{param, first_day_of_month}`; anything else is
   `{nil, nil}`, meaning every month.
