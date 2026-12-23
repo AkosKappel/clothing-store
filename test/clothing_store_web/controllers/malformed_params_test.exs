@@ -87,6 +87,19 @@ defmodule ClothingStoreWeb.MalformedParamsTest do
     end
   end
 
+  test "a NUL byte, which Postgres can't store, is a 400", %{conn: conn} do
+    for path <- [
+          "/shop?q=%00",
+          "/products?tags[]=a%00b",
+          "/products?category=%00",
+          "/inventory.csv?q=%00"
+        ],
+        do: assert_error_sent(400, fn -> get(conn, path) end)
+
+    login = %{user: %{email: "a\0@b.c", password: "x"}}
+    assert_error_sent 400, fn -> post(build_conn(), ~p"/users/log_in", login) end
+  end
+
   test "a product id beyond bigint is a 404", %{conn: conn} do
     assert_error_sent 404, fn -> get(conn, "/products/99999999999999999999") end
     assert_error_sent 404, fn -> get(conn, "/products/99999999999999999999/edit") end

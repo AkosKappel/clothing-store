@@ -15,7 +15,9 @@
       action={~p"/products/#{@product}"}
       title={gettext("Delete %{title}?", title: @product.title)}
     >
-      {gettext("The product and its stock are removed for every visitor. This can't be undone.")}
+      {gettext(
+        "The product and its stock are removed for every visitor. You can undo it right afterwards."
+      )}
     </.delete_dialog>
   </:actions>
 </.header>

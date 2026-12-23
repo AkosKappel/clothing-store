@@ -52,7 +52,7 @@
         field={f[:category]}
         type="select"
         label={gettext("Category")}
-        options={@categories}
+        options={category_options(@categories)}
         value={@filters["category"]}
       />
       <.input
@@ -210,7 +210,9 @@
       title={gettext("Delete %{title}?", title: product.title)}
       size="sm"
     >
-      {gettext("The product and its stock are removed for every visitor. This can't be undone.")}
+      {gettext(
+        "The product and its stock are removed for every visitor. You can undo it right afterwards."
+      )}
     </.delete_dialog>
   </:action>
   <:empty>

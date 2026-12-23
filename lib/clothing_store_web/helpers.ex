@@ -15,6 +15,14 @@ defmodule ClothingStoreWeb.Helpers do
     |> Kernel.<>(" €")
   end
 
+  @doc "Categories for a select, with \"All\" in the current language."
+  def category_options(categories),
+    do:
+      for(
+        category <- categories,
+        do: {if(category == "All", do: gettext("All"), else: category), category}
+      )
+
   @doc "`Calendar.strftime/3` with the month names in the current language."
   def strftime(date, format) do
     Calendar.strftime(date, format,

@@ -267,6 +267,31 @@ defmodule ClothingStore.ProductsTest do
       assert titles(%{"q" => "_"}) == []
     end
 
+    test "sorts and filters by the discounted price while the discount runs", %{boots: boots} do
+      today = Date.utc_today()
+
+      {:ok, boots} =
+        Products.update_product(boots, %{
+          price: Decimal.new("10.00"),
+          discount_percent: 90,
+          discount_starts_on: today,
+          discount_ends_on: today
+        })
+
+      assert hd(titles(%{"sort" => "price_asc"})) == "Chelsea boots"
+      assert List.last(titles(%{"sort" => "price_desc"})) == "Chelsea boots"
+      assert titles(%{"max_price" => "1"}) == ["Chelsea boots"]
+      refute "Chelsea boots" in titles(%{"min_price" => "5"})
+
+      {:ok, _} =
+        Products.update_product(boots, %{
+          discount_starts_on: Date.add(today, -2),
+          discount_ends_on: Date.add(today, -1)
+        })
+
+      assert titles(%{"max_price" => "1"}) == []
+    end
+
     test "sorts by price, stock and name; unknown sorts fall back to newest" do
       assert titles(%{"sort" => "price_asc"}) == [
                "100% wool scarf",

@@ -121,11 +121,15 @@
             loading="lazy"
           />
           <.link
+            :if={!item.product.deleted_at}
             navigate={~p"/products/#{item.product}"}
             class="min-w-0 flex-1 truncate text-left font-medium text-gray-900 hover:text-red-700 hover:underline"
           >
             {item.product.title}
           </.link>
+          <span :if={item.product.deleted_at} class="min-w-0 flex-1 truncate text-left">
+            {item.product.title}
+          </span>
           <span class="text-gray-500 tabular-nums whitespace-nowrap">
             {item.quantity} × {format_price(item.unit_price)}
           </span>

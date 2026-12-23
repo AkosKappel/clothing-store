@@ -36,6 +36,24 @@ defmodule ClothingStoreWeb.SalesLiveTest do
     end
   end
 
+  test "a deleted product is no longer a link while its sales are still shown", %{conn: conn} do
+    shirt = product_fixture(title: "Linen shirt")
+    sale_fixture([{shirt, 1}])
+    link = ~s(href="/products/#{shirt.id}")
+
+    for path <- [~p"/transactions", ~p"/statistics"],
+        do: assert(html_response(get(conn, path), 200) =~ link)
+
+    {:ok, _} =
+      ClothingStore.Products.delete_product(ClothingStore.Products.get_product!(shirt.id))
+
+    for path <- [~p"/transactions", ~p"/statistics"] do
+      html = conn |> get(path) |> html_response(200)
+      assert html =~ "Linen shirt"
+      refute html =~ link
+    end
+  end
+
   describe "new sales" do
     test "appear on the transactions page without a reload", %{conn: conn} do
       shirt = product_fixture(title: "Linen shirt", stock: 5)

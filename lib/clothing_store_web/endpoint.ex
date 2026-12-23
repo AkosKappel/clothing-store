@@ -54,10 +54,26 @@ defmodule ClothingStoreWeb.Endpoint do
     pass: ["*/*"],
     json_decoder: Phoenix.json_library()
 
+  plug :reject_nul_bytes
   plug Plug.MethodOverride
   plug Plug.Head
   plug Plug.Session, @session_options
   plug ClothingStoreWeb.Router
+
+  # Postgres can't store them, so they would fail in whichever query comes first. Only scanners
+  # send them: a 400, like for bytes that aren't UTF-8.
+  defp reject_nul_bytes(conn, _opts) do
+    if nul_byte?(conn.params), do: raise(Plug.BadRequestError), else: conn
+  end
+
+  defp nul_byte?(value) when is_binary(value), do: String.contains?(value, <<0>>)
+  defp nul_byte?(values) when is_list(values), do: Enum.any?(values, &nul_byte?/1)
+  defp nul_byte?(%_struct{}), do: false
+
+  defp nul_byte?(%{} = params),
+    do: Enum.any?(params, fn {key, value} -> nul_byte?(key) or nul_byte?(value) end)
+
+  defp nul_byte?(_value), do: false
 
   # the Docker health check calls /health every 30 s; keep it out of the info log
   @doc false

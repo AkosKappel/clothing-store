@@ -66,9 +66,29 @@ defmodule ClothingStore.Products do
   @doc "How many products the catalogue holds."
   def count_products, do: Repo.aggregate(active(), :count)
 
+  # what a customer pays on `today`, the SQL twin of Product.sale_price/2: visitors sort and
+  # filter by the price they see
+  defmacrop sale_price(product, today) do
+    quote do
+      fragment(
+        "CASE WHEN ? BETWEEN ? AND ? THEN round(? * (100 - ?) / 100, 2) ELSE ? END",
+        type(unquote(today), :date),
+        unquote(product).discount_starts_on,
+        unquote(product).discount_ends_on,
+        unquote(product).price,
+        unquote(product).discount_percent,
+        unquote(product).price
+      )
+    end
+  end
+
   # the id keeps the order stable when the sorted values tie
-  defp sort(query, "price_asc"), do: order_by(query, [p], asc: p.price, desc: p.id)
-  defp sort(query, "price_desc"), do: order_by(query, [p], desc: p.price, desc: p.id)
+  defp sort(query, "price_asc"),
+    do: order_by(query, [p], asc: sale_price(p, ^Date.utc_today()), desc: p.id)
+
+  defp sort(query, "price_desc"),
+    do: order_by(query, [p], desc: sale_price(p, ^Date.utc_today()), desc: p.id)
+
   defp sort(query, "stock_asc"), do: order_by(query, [p], asc: p.stock, desc: p.id)
   defp sort(query, "stock_desc"), do: order_by(query, [p], desc: p.stock, desc: p.id)
 
@@ -126,8 +146,12 @@ defmodule ClothingStore.Products do
   defp parse_price(_price), do: nil
 
   defp filter_price(query, _bound, nil), do: query
-  defp filter_price(query, :min, value), do: from(p in query, where: p.price >= ^value)
-  defp filter_price(query, :max, value), do: from(p in query, where: p.price <= ^value)
+
+  defp filter_price(query, :min, value),
+    do: from(p in query, where: sale_price(p, ^Date.utc_today()) >= ^value)
+
+  defp filter_price(query, :max, value),
+    do: from(p in query, where: sale_price(p, ^Date.utc_today()) <= ^value)
 
   defp filter_in_stock(query, "true"), do: from(p in query, where: p.stock > 0)
   defp filter_in_stock(query, _in_stock), do: query
@@ -162,7 +186,7 @@ defmodule ClothingStore.Products do
   def catalogue_full?, do: count_products() >= @max_products
 
   @doc """
-  Returns the list of unique categories.
+  Returns the list of unique categories, in alphabetical order.
 
   ## Examples
 
@@ -176,6 +200,7 @@ defmodule ClothingStore.Products do
       | active()
         |> select([p], p.category)
         |> distinct(true)
+        |> order_by([p], p.category)
         |> Repo.all()
     ]
   end

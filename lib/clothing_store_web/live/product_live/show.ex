@@ -34,11 +34,11 @@ defmodule ClothingStoreWeb.ProductLive.Show do
   end
 
   def handle_info({:product_updated, %{id: id}}, %{assigns: %{product: %{id: id}}} = socket),
-    do: {:noreply, load(socket, Products.get_product!(id))}
+    do: {:noreply, reload(socket)}
 
   def handle_info({:products_saved, products}, %{assigns: %{product: %{id: id}}} = socket) do
     if Enum.any?(products, &(&1.id == id)),
-      do: {:noreply, load(socket, Products.get_product!(id))},
+      do: {:noreply, reload(socket)},
       else: {:noreply, socket}
   end
 
@@ -50,6 +50,14 @@ defmodule ClothingStoreWeb.ProductLive.Show do
 
   @impl true
   def render(assigns), do: ProductHTML.show(assigns)
+
+  # deleted since: its own message is on the way
+  defp reload(socket) do
+    case Products.get_product(socket.assigns.product.id) do
+      nil -> socket
+      product -> load(socket, product)
+    end
+  end
 
   defp load(socket, product) do
     versions = Products.History.list_versions(product.id)

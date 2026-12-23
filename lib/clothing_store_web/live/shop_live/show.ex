@@ -42,7 +42,12 @@ defmodule ClothingStoreWeb.ShopLive.Show do
   end
 
   defp assign_product(socket, product),
-    do: assign(socket, page_title: product.title, product: product)
+    do:
+      assign(socket,
+        page_title: product.title,
+        meta_description: String.slice(product.description, 0, 160),
+        product: product
+      )
 
   @impl true
   def render(assigns) do

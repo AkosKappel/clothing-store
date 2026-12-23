@@ -11,7 +11,7 @@ msgstr ""
 "Language: sk\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 
-#: lib/clothing_store_web/helpers.ex:85
+#: lib/clothing_store_web/helpers.ex:93
 #, elixir-autogen, elixir-format
 msgid "%{count} min ago"
 msgstr "pred %{count} min"
@@ -67,7 +67,7 @@ msgstr "%{title}: celkom %{total}"
 msgid "%{title}: %{total} in total, most on %{date} (%{best})"
 msgstr "%{title}: celkom %{total}, najviac %{date} (%{best})"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:163
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:165
 #, elixir-autogen, elixir-format
 msgid "(current)"
 msgstr "(aktuálna)"
@@ -87,7 +87,7 @@ msgstr "(zatiaľ nie)"
 msgid "(remove this filter)"
 msgstr "(odstrániť tento filter)"
 
-#: lib/clothing_store_web/helpers.ex:88
+#: lib/clothing_store_web/helpers.ex:96
 #, elixir-autogen, elixir-format
 msgid "1 day ago"
 msgid_plural "%{count} days ago"
@@ -95,7 +95,7 @@ msgstr[0] "pred 1 dňom"
 msgstr[1] "pred %{count} dňami"
 msgstr[2] "pred %{count} dňami"
 
-#: lib/clothing_store_web/helpers.ex:86
+#: lib/clothing_store_web/helpers.ex:94
 #, elixir-autogen, elixir-format
 msgid "1 hour ago"
 msgid_plural "%{count} hours ago"
@@ -132,8 +132,8 @@ msgstr[0] "1 predaj"
 msgstr[1] "%{count} predaje"
 msgstr[2] "%{count} predajov"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:260
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:70
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:262
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:72
 #, elixir-autogen, elixir-format
 msgid "1 sold in the last %{days} days."
 msgid_plural "%{count} sold in the last %{days} days."
@@ -230,7 +230,7 @@ msgstr "Pridať veľkosť"
 msgid "Add or update products from a CSV file, for example an edited inventory export."
 msgstr "Pridajte alebo aktualizujte produkty zo súboru CSV, napríklad z upraveného exportu inventára."
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:234
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:236
 #, elixir-autogen, elixir-format
 msgid "Add the first product to start tracking stock."
 msgstr "Pridajte prvý produkt a začnite sledovať zásoby."
@@ -256,7 +256,7 @@ msgid "All data resets every night at %{time} (%{timezone})."
 msgstr "Všetky dáta sa obnovia každú noc o %{time} (%{timezone})."
 
 #: lib/clothing_store_web/live/transactions_live.html.heex:53
-#: lib/clothing_store_web/live/transactions_live.html.heex:164
+#: lib/clothing_store_web/live/transactions_live.html.heex:168
 #, elixir-autogen, elixir-format
 msgid "All months"
 msgstr "Všetky mesiace"
@@ -281,12 +281,12 @@ msgstr "Ľubovoľná"
 msgid "Apply filters"
 msgstr "Použiť filtre"
 
-#: lib/clothing_store_web/helpers.ex:32
+#: lib/clothing_store_web/helpers.ex:40
 #, elixir-autogen, elixir-format
 msgid "April"
 msgstr "apríl"
 
-#: lib/clothing_store_web/helpers.ex:99
+#: lib/clothing_store_web/helpers.ex:107
 #, elixir-autogen, elixir-format
 msgid "At least %{count} characters"
 msgstr "Aspoň %{count} znakov"
@@ -296,8 +296,8 @@ msgstr "Aspoň %{count} znakov"
 msgid "At most %{rows} rows and %{kb} KB. If any row is invalid, nothing is imported."
 msgstr "Najviac %{rows} riadkov a %{kb} KB. Ak je niektorý riadok neplatný, nič sa neimportuje."
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:267
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:77
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:269
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:79
 #, elixir-autogen, elixir-format
 msgid "At that pace it runs out in about 1 day."
 msgid_plural "At that pace it runs out in about %{count} days."
@@ -310,7 +310,7 @@ msgstr[2] "Týmto tempom sa minie približne za %{count} dní."
 msgid "Attempting to reconnect"
 msgstr "Pokus o opätovné pripojenie"
 
-#: lib/clothing_store_web/helpers.ex:36
+#: lib/clothing_store_web/helpers.ex:44
 #, elixir-autogen, elixir-format
 msgid "August"
 msgstr "august"
@@ -338,7 +338,7 @@ msgstr "Späť na prihlásenie"
 msgid "Bestsellers"
 msgstr "Najpredávanejšie"
 
-#: lib/clothing_store_web/helpers.ex:101
+#: lib/clothing_store_web/helpers.ex:109
 #, elixir-autogen, elixir-format
 msgid "Both passwords match"
 msgstr "Obe heslá sa zhodujú"
@@ -365,8 +365,8 @@ msgstr "Zrušiť"
 #: lib/clothing_store_web/components/product_components.ex:193
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:54
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:183
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:282
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:113
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:284
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:115
 #: lib/clothing_store_web/live/product_live/form.ex:281
 #: lib/clothing_store_web/live/shop_live/index.ex:105
 #: lib/clothing_store_web/live/statistics_live.html.heex:122
@@ -422,7 +422,7 @@ msgid "Choose a new password of at least 12 characters."
 msgstr "Zvoľte si nové heslo s aspoň 12 znakmi."
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:123
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:225
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:227
 #, elixir-autogen, elixir-format
 msgid "Clear filters"
 msgstr "Zrušiť filtre"
@@ -493,7 +493,7 @@ msgstr "Aktuálne heslo"
 msgid "Dashboard"
 msgstr "Prehľad"
 
-#: lib/clothing_store_web/helpers.ex:40
+#: lib/clothing_store_web/helpers.ex:48
 #, elixir-autogen, elixir-format
 msgid "December"
 msgstr "december"
@@ -526,8 +526,8 @@ msgid "Demo info"
 msgstr "Informácie o deme"
 
 #: lib/clothing_store_web/components/product_components.ex:135
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:289
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:140
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:291
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:142
 #: lib/clothing_store_web/live/product_live/form.ex:285
 #, elixir-autogen, elixir-format
 msgid "Description"
@@ -538,7 +538,7 @@ msgstr "Popis"
 msgid "Discount (optional)"
 msgstr "Zľava (nepovinné)"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:33
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:35
 #, elixir-autogen, elixir-format
 msgid "Discount: −%{percent} % from %{from} to %{until}"
 msgstr "Zľava: −%{percent} % od %{from} do %{until}"
@@ -554,7 +554,7 @@ msgid "Done"
 msgstr "Hotovo"
 
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:205
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:300
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:302
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:11
 #, elixir-autogen, elixir-format
 msgid "Edit"
@@ -605,7 +605,7 @@ msgstr "Odkaz na zmenu e-mailu je neplatný alebo jeho platnosť vypršala."
 msgid "Email changed successfully."
 msgstr "E-mail bol úspešne zmenený."
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:149
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:151
 #, elixir-autogen, elixir-format
 msgid "Every change to this product. Restoring a version brings back its details (not the stock)."
 msgstr "Všetky zmeny tohto produktu. Obnovenie verzie vráti jej údaje (nie zásobu)."
@@ -631,7 +631,7 @@ msgstr "Exportovať CSV"
 msgid "Fair"
 msgstr "Priemerné"
 
-#: lib/clothing_store_web/helpers.ex:30
+#: lib/clothing_store_web/helpers.ex:38
 #, elixir-autogen, elixir-format
 msgid "February"
 msgstr "február"
@@ -646,8 +646,8 @@ msgstr "Filtrujte inventár podľa kategórie, ceny, zásoby a štítkov"
 msgid "Filters"
 msgstr "Filtre"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:258
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:68
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:260
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:70
 #, elixir-autogen, elixir-format
 msgid "Forecast"
 msgstr "Predpoveď"
@@ -693,7 +693,7 @@ msgstr "Mriežka"
 msgid "Hang in there while we get back on track"
 msgstr "Chvíľu vydržte, kým sa to opäť rozbehne"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:147
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:149
 #, elixir-autogen, elixir-format
 msgid "History"
 msgstr "História"
@@ -736,7 +736,7 @@ msgstr "Import produktov"
 msgid "Imported: %{created} added, %{updated} updated."
 msgstr "Importované: pridané %{created}, aktualizované %{updated}."
 
-#: lib/clothing_store_web/components/sales_components.ex:125
+#: lib/clothing_store_web/components/sales_components.ex:127
 #: lib/clothing_store_web/components/shop_components.ex:25
 #: lib/clothing_store_web/controllers/product_html.ex:34
 #, elixir-autogen, elixir-format
@@ -769,12 +769,12 @@ msgstr "Neplatný e-mail alebo heslo"
 msgid "Inventory"
 msgstr "Inventár"
 
-#: lib/clothing_store_web/helpers.ex:29
+#: lib/clothing_store_web/helpers.ex:37
 #, elixir-autogen, elixir-format
 msgid "January"
 msgstr "január"
 
-#: lib/clothing_store_web/helpers.ex:35
+#: lib/clothing_store_web/helpers.ex:43
 #, elixir-autogen, elixir-format
 msgid "July"
 msgstr "júl"
@@ -789,7 +789,7 @@ msgstr "Prejsť na stránku"
 msgid "Jump to a page or search products"
 msgstr "Prejsť na stránku alebo hľadať produkty"
 
-#: lib/clothing_store_web/helpers.ex:34
+#: lib/clothing_store_web/helpers.ex:42
 #, elixir-autogen, elixir-format
 msgid "June"
 msgstr "jún"
@@ -901,7 +901,7 @@ msgstr "Spravujte produkty, zásoby a predaje obchodu."
 msgid "Manage your account email address and password settings."
 msgstr "Spravujte e-mailovú adresu a heslo svojho účtu."
 
-#: lib/clothing_store_web/helpers.ex:31
+#: lib/clothing_store_web/helpers.ex:39
 #, elixir-autogen, elixir-format
 msgid "March"
 msgstr "marec"
@@ -911,7 +911,7 @@ msgstr "marec"
 msgid "Max price (€)"
 msgstr "Max. cena (€)"
 
-#: lib/clothing_store_web/helpers.ex:33
+#: lib/clothing_store_web/helpers.ex:41
 #, elixir-autogen, elixir-format
 msgid "May"
 msgstr "máj"
@@ -962,7 +962,7 @@ msgstr "Nové heslo"
 #: lib/clothing_store_web/components/layouts.ex:205
 #: lib/clothing_store_web/controllers/product_controller.ex:33
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:19
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:236
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:238
 #: lib/clothing_store_web/live/product_live/form.ex:109
 #: lib/clothing_store_web/live/product_live/index.html.heex:21
 #: lib/clothing_store_web/live/product_live/index.html.heex:73
@@ -996,7 +996,7 @@ msgstr "Ďalšie obnovenie dema"
 msgid "Next page"
 msgstr "Ďalšia strana"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:194
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:196
 #, elixir-autogen, elixir-format
 msgid "No changes recorded yet (history starts with the last demo reset)."
 msgstr "Zatiaľ nie sú zaznamenané žiadne zmeny (história začína posledným obnovením dema)."
@@ -1006,18 +1006,18 @@ msgstr "Zatiaľ nie sú zaznamenané žiadne zmeny (história začína posledný
 msgid "No confirmation instructions received?"
 msgstr "Nedostali ste pokyny na potvrdenie?"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:220
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:222
 #, elixir-autogen, elixir-format
 msgid "No products match these filters"
 msgstr "Týmto filtrom nezodpovedajú žiadne produkty"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:232
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:234
 #: lib/clothing_store_web/live/product_live/index.html.heex:68
 #, elixir-autogen, elixir-format
 msgid "No products yet"
 msgstr "Zatiaľ žiadne produkty"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:84
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:86
 #, elixir-autogen, elixir-format
 msgid "No recent sales, so no run-out date."
 msgstr "Žiadne nedávne predaje, preto ani dátum vypredania."
@@ -1042,18 +1042,18 @@ msgstr "Tento mesiac zatiaľ žiadne predaje."
 msgid "No sales yet"
 msgstr "Zatiaľ žiadne predaje"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:286
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:117
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:288
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:119
 #, elixir-autogen, elixir-format
 msgid "No tags"
 msgstr "Bez štítkov"
 
-#: lib/clothing_store_web/live/transactions_live.html.heex:159
+#: lib/clothing_store_web/live/transactions_live.html.heex:163
 #, elixir-autogen, elixir-format
 msgid "No transactions in %{month}"
 msgstr "Žiadne transakcie za %{month}"
 
-#: lib/clothing_store_web/live/transactions_live.html.heex:171
+#: lib/clothing_store_web/live/transactions_live.html.heex:175
 #, elixir-autogen, elixir-format
 msgid "No transactions yet"
 msgstr "Zatiaľ žiadne transakcie"
@@ -1068,12 +1068,12 @@ msgstr "Zatiaľ sa nič nestalo"
 msgid "Nothing was imported. Please fix these rows:"
 msgstr "Nič sa neimportovalo. Opravte tieto riadky:"
 
-#: lib/clothing_store_web/helpers.ex:39
+#: lib/clothing_store_web/helpers.ex:47
 #, elixir-autogen, elixir-format
 msgid "November"
 msgstr "november"
 
-#: lib/clothing_store_web/helpers.ex:38
+#: lib/clothing_store_web/helpers.ex:46
 #, elixir-autogen, elixir-format
 msgid "October"
 msgstr "október"
@@ -1141,7 +1141,7 @@ msgstr "Fotka"
 msgid "Photo preview"
 msgstr "Náhľad fotky"
 
-#: lib/clothing_store_web/live/transactions_live.html.heex:161
+#: lib/clothing_store_web/live/transactions_live.html.heex:165
 #, elixir-autogen, elixir-format
 msgid "Pick another month, or show every transaction."
 msgstr "Vyberte iný mesiac alebo zobrazte všetky transakcie."
@@ -1162,16 +1162,16 @@ msgid "Previous page"
 msgstr "Predchádzajúca strana"
 
 #: lib/clothing_store_web/components/product_components.ex:200
-#: lib/clothing_store_web/components/sales_components.ex:111
+#: lib/clothing_store_web/components/sales_components.ex:113
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:192
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:251
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:30
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:253
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:32
 #: lib/clothing_store_web/live/product_live/form.ex:282
 #, elixir-autogen, elixir-format
 msgid "Price"
 msgstr "Cena"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:40
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:42
 #, elixir-autogen, elixir-format
 msgid "Price history"
 msgstr "História cien"
@@ -1203,7 +1203,7 @@ msgstr "Vytlačiť štítok"
 msgid "Print report"
 msgstr "Vytlačiť prehľad"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:135
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:137
 #, elixir-autogen, elixir-format
 msgid "Printable label"
 msgstr "Štítok na tlač"
@@ -1225,7 +1225,7 @@ msgstr "Procesy"
 msgid "Product"
 msgstr "Produkt"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:244
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:246
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:4
 #, elixir-autogen, elixir-format
 msgid "Product Details"
@@ -1267,7 +1267,7 @@ msgstr "Projekt"
 msgid "QR code that opens %{title}"
 msgstr "QR kód, ktorý otvorí %{title}"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:124
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:126
 #, elixir-autogen, elixir-format
 msgid "QR code that opens %{title} on a phone"
 msgstr "QR kód, ktorý otvorí %{title} v telefóne"
@@ -1328,7 +1328,7 @@ msgstr "Odkaz na obnovenie hesla je neplatný alebo jeho platnosť vypršala."
 msgid "Resetting..."
 msgstr "Obnovuje sa..."
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:63
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:65
 #, elixir-autogen, elixir-format
 msgid "Restock +%{amount}"
 msgstr "Doplniť +%{amount}"
@@ -1343,7 +1343,7 @@ msgstr "Doplnený"
 msgid "Restocked: %{title} now has %{stock} in stock."
 msgstr "Doplnené: %{title} má teraz na sklade %{stock}."
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:188
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:190
 #, elixir-autogen, elixir-format
 msgid "Restore these details"
 msgstr "Obnoviť tieto údaje"
@@ -1421,7 +1421,7 @@ msgstr "Predaje"
 msgid "Sales Statistics"
 msgstr "Štatistiky predaja"
 
-#: lib/clothing_store_web/live/transactions_live.html.heex:173
+#: lib/clothing_store_web/live/transactions_live.html.heex:177
 #, elixir-autogen, elixir-format
 msgid "Sales appear here as soon as they are recorded."
 msgstr "Predaje sa tu zobrazia hneď, ako sa zaznamenajú."
@@ -1446,7 +1446,7 @@ msgstr "Uložiť produkt"
 msgid "Saving..."
 msgstr "Ukladá sa..."
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:128
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:130
 #, elixir-autogen, elixir-format
 msgid "Scan it to open this product on a phone. Changes made there show up live on the dashboard."
 msgstr "Naskenujte ho a otvorte tento produkt v telefóne. Zmeny urobené tam sa naživo zobrazia na prehľade."
@@ -1483,7 +1483,7 @@ msgstr "Odoslať pokyny na obnovenie hesla"
 msgid "Sending..."
 msgstr "Odosiela sa..."
 
-#: lib/clothing_store_web/helpers.ex:37
+#: lib/clothing_store_web/helpers.ex:45
 #, elixir-autogen, elixir-format
 msgid "September"
 msgstr "september"
@@ -1495,7 +1495,7 @@ msgid "Settings"
 msgstr "Nastavenia"
 
 #: lib/clothing_store_web/controllers/product_html/label.html.heex:4
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:120
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:122
 #, elixir-autogen, elixir-format
 msgid "Shelf label"
 msgstr "Regálový štítok"
@@ -1536,7 +1536,7 @@ msgstr "Veľkosti a farby (nepovinné)"
 msgid "Skip to content"
 msgstr "Preskočiť na obsah"
 
-#: lib/clothing_store_web/components/sales_components.ex:118
+#: lib/clothing_store_web/components/sales_components.ex:120
 #, elixir-autogen, elixir-format
 msgid "Sold"
 msgstr "Predané"
@@ -1583,8 +1583,8 @@ msgstr "Štatistiky"
 #: lib/clothing_store_web/components/product_components.ex:211
 #: lib/clothing_store_web/components/product_components.ex:284
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:195
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:252
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:52
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:254
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:54
 #: lib/clothing_store_web/live/product_live/form.ex:283
 #, elixir-autogen, elixir-format
 msgid "Stock"
@@ -1615,7 +1615,7 @@ msgstr "Sila:"
 msgid "Strong"
 msgstr "Silné"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:96
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:98
 #, elixir-autogen, elixir-format
 msgid "Suggested reorder: %{reorder}, enough for another %{days} days like the last ones."
 msgstr "Odporúčaná objednávka: %{reorder}, čo vystačí na ďalších %{days} dní ako tie posledné."
@@ -1636,8 +1636,8 @@ msgstr "Stav systému"
 #: lib/clothing_store_web/components/product_components.ex:249
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:99
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:186
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:283
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:114
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:285
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:116
 #: lib/clothing_store_web/live/product_live/form.ex:284
 #, elixir-autogen, elixir-format
 msgid "Tags"
@@ -1717,15 +1717,15 @@ msgstr "Hľadaná stránka neexistuje. Možno bol produkt odstránený alebo zmi
 #: lib/clothing_store_web/controllers/product_html/index.html.heex:213
 #: lib/clothing_store_web/controllers/product_html/show.html.heex:18
 #, elixir-autogen, elixir-format
-msgid "The product and its stock are removed for every visitor. This can't be undone."
-msgstr "Produkt a jeho zásoba sa odstránia pre všetkých návštevníkov. Túto akciu nemožno vrátiť."
+msgid "The product and its stock are removed for every visitor. You can undo it right afterwards."
+msgstr "Produkt a jeho zásoba sa odstránia pre všetkých návštevníkov. Hneď potom môžete odstránenie vrátiť späť."
 
 #: lib/clothing_store_web/components/product_components.ex:118
 #, elixir-autogen, elixir-format
 msgid "The product couldn't be saved. Please fix the errors below."
 msgstr "Produkt sa nepodarilo uložiť. Opravte chyby uvedené nižšie."
 
-#: lib/clothing_store_web/live/transactions_live.html.heex:134
+#: lib/clothing_store_web/live/transactions_live.html.heex:138
 #, elixir-autogen, elixir-format
 msgid "The products of this sale were deleted."
 msgstr "Produkty tohto predaja boli odstránené."
@@ -1799,7 +1799,7 @@ msgid "Toggle menu"
 msgstr "Prepnúť menu"
 
 #: lib/clothing_store_web/components/chart_components.ex:211
-#: lib/clothing_store_web/live/transactions_live.html.heex:140
+#: lib/clothing_store_web/live/transactions_live.html.heex:144
 #, elixir-autogen, elixir-format
 msgid "Total"
 msgstr "Spolu"
@@ -1817,7 +1817,7 @@ msgstr "Transakcie"
 msgid "Transactions this month"
 msgstr "Transakcie tento mesiac"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:222
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:224
 #, elixir-autogen, elixir-format
 msgid "Try a wider price range, another category or fewer tags."
 msgstr "Skúste širší cenový rozsah, inú kategóriu alebo menej štítkov."
@@ -1838,8 +1838,8 @@ msgstr "Vyskúšať demo"
 msgid "Undo"
 msgstr "Vrátiť späť"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:279
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:110
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:281
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:112
 #, elixir-autogen, elixir-format
 msgid "Units sold per day over the last %{days} days"
 msgstr "Predané kusy za deň za posledných %{days} dní"
@@ -1975,7 +1975,7 @@ msgstr "zľava %{old} → %{new}"
 msgid "discount dates changed"
 msgstr "termín zľavy zmenený"
 
-#: lib/clothing_store_web/helpers.ex:84
+#: lib/clothing_store_web/helpers.ex:92
 #, elixir-autogen, elixir-format
 msgid "just now"
 msgstr "práve teraz"
@@ -2010,7 +2010,7 @@ msgstr "cena %{old} → %{new}"
 msgid "restocked"
 msgstr "doplnený"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:46
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:48
 #, elixir-autogen, elixir-format
 msgid "since %{date}"
 msgstr "od %{date}"
@@ -2065,84 +2065,84 @@ msgstr "bol odstránený"
 msgid "was restored after a delete"
 msgstr "bol obnovený po odstránení"
 
-#: lib/clothing_store_web/helpers.ex:87
+#: lib/clothing_store_web/helpers.ex:95
 #, elixir-autogen, elixir-format
 msgid "yesterday"
 msgstr "včera"
 
-#: lib/clothing_store_web/helpers.ex:52
+#: lib/clothing_store_web/helpers.ex:60
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Apr"
 msgstr "apr"
 
-#: lib/clothing_store_web/helpers.ex:56
+#: lib/clothing_store_web/helpers.ex:64
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Aug"
 msgstr "aug"
 
-#: lib/clothing_store_web/helpers.ex:60
+#: lib/clothing_store_web/helpers.ex:68
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Dec"
 msgstr "dec"
 
-#: lib/clothing_store_web/helpers.ex:50
+#: lib/clothing_store_web/helpers.ex:58
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Feb"
 msgstr "feb"
 
-#: lib/clothing_store_web/helpers.ex:49
+#: lib/clothing_store_web/helpers.ex:57
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Jan"
 msgstr "jan"
 
-#: lib/clothing_store_web/helpers.ex:55
+#: lib/clothing_store_web/helpers.ex:63
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Jul"
 msgstr "júl"
 
-#: lib/clothing_store_web/helpers.ex:54
+#: lib/clothing_store_web/helpers.ex:62
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Jun"
 msgstr "jún"
 
-#: lib/clothing_store_web/helpers.ex:51
+#: lib/clothing_store_web/helpers.ex:59
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Mar"
 msgstr "mar"
 
-#: lib/clothing_store_web/helpers.ex:53
+#: lib/clothing_store_web/helpers.ex:61
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "May"
 msgstr "máj"
 
-#: lib/clothing_store_web/helpers.ex:59
+#: lib/clothing_store_web/helpers.ex:67
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Nov"
 msgstr "nov"
 
-#: lib/clothing_store_web/helpers.ex:58
+#: lib/clothing_store_web/helpers.ex:66
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Oct"
 msgstr "okt"
 
-#: lib/clothing_store_web/helpers.ex:57
+#: lib/clothing_store_web/helpers.ex:65
 #, elixir-autogen, elixir-format
 msgctxt "month"
 msgid "Sep"
 msgstr "sep"
 
-#: lib/clothing_store_web/controllers/product_html/index.html.heex:297
+#: lib/clothing_store_web/controllers/product_html/index.html.heex:299
 #, elixir-autogen, elixir-format
 msgid "Open full page"
 msgstr "Otvoriť celú stránku"
@@ -2259,7 +2259,7 @@ msgstr[0] "1 kus"
 msgstr[1] "%{count} kusy"
 msgstr[2] "%{count} kusov"
 
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:92
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:94
 #, elixir-autogen, elixir-format
 msgid "1 unit is on the way."
 msgid_plural "%{count} units are on the way."
@@ -2267,7 +2267,7 @@ msgstr[0] "1 kus je na ceste."
 msgstr[1] "%{count} kusy sú na ceste."
 msgstr[2] "%{count} kusov je na ceste."
 
-#: lib/clothing_store_web/live/shop_live/index.ex:106
+#: lib/clothing_store_web/helpers.ex:23
 #, elixir-autogen, elixir-format
 msgid "All"
 msgstr "Všetky"
@@ -2364,7 +2364,7 @@ msgid "Order #%{id} was placed."
 msgstr "Objednávka #%{id} bola odoslaná."
 
 #: lib/clothing_store_web/components/layouts.ex:211
-#: lib/clothing_store_web/controllers/product_html/show.html.heex:102
+#: lib/clothing_store_web/controllers/product_html/show.html.heex:104
 #: lib/clothing_store_web/live/purchase_order_live/index.ex:45
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:17
 #: lib/clothing_store_web/live/purchase_order_live/new.ex:28
@@ -2418,7 +2418,7 @@ msgstr "Obchod"
 msgid "Show everything"
 msgstr "Zobraziť všetko"
 
-#: lib/clothing_store_web/live/shop_live/show.ex:67
+#: lib/clothing_store_web/live/shop_live/show.ex:72
 #, elixir-autogen, elixir-format
 msgid "Sizes"
 msgstr "Veľkosti"
@@ -2444,7 +2444,7 @@ msgid "That order was already delivered or cancelled."
 msgstr "Táto objednávka už bola dodaná alebo zrušená."
 
 #: lib/clothing_store_web/live/shop_live/index.ex:73
-#: lib/clothing_store_web/live/shop_live/show.ex:50
+#: lib/clothing_store_web/live/shop_live/show.ex:55
 #, elixir-autogen, elixir-format
 msgid "The collection"
 msgstr "Kolekcia"

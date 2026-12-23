@@ -240,7 +240,7 @@ defmodule ClothingStore.Transactions do
     |> join(:inner, [t, pt], p in assoc(pt, :product))
     |> group_by([t, pt, p], p.id)
     |> select([t, pt, p], {p, sum(pt.quantity)})
-    |> order_by([t, pt, p], desc: sum(pt.quantity))
+    |> order_by([t, pt, p], desc: sum(pt.quantity), asc: p.id)
     |> limit(^n)
     |> Repo.all()
   end

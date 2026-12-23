@@ -103,7 +103,7 @@ defmodule ClothingStoreWeb.ShopLive.Index do
         type="select"
         value={@filters["category"]}
         label={gettext("Category")}
-        options={for c <- @categories, do: {if(c == "All", do: gettext("All"), else: c), c}}
+        options={ClothingStoreWeb.Helpers.category_options(@categories)}
       />
       <.input
         id="shop-sort"
