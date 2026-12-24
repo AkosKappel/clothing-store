@@ -10,7 +10,7 @@ set -euo pipefail
 umask 077
 cd "$(dirname "$0")"
 
-repo=AkosKappel/clothing-store
+repo=AkosKappel/tagline
 image=ghcr.io/akoskappel/tagline
 # Repository path : path in this folder. nginx and the database read these; they must
 # match the image, so they come from the same commit.

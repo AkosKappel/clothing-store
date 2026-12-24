@@ -75,7 +75,7 @@ config :clothing_store, :demo,
   author: "Ákos Kappel",
   links: [
     github: "https://github.com/AkosKappel",
-    repository: "https://github.com/AkosKappel/clothing-store",
+    repository: "https://github.com/AkosKappel/tagline",
     linkedin: "https://www.linkedin.com/in/akos-kappel/",
     portfolio: nil
   ]

@@ -4,7 +4,7 @@ The live demo runs from `~/deploy/tagline` on the home server, not from this rep
 so the development checkout can change branches, rebuild and reset its database without
 touching it. Operations live in the infra repository (`apps/tagline/`).
 
-| | Development (`~/projects/clothing-store`) | Production (`~/deploy/tagline`) |
+| | Development (`~/projects/tagline`) | Production (`~/deploy/tagline`) |
 | --- | --- | --- |
 | Compose project | `clothing-store` (containers `tagline-dev-*`) | `tagline` (containers `tagline-prod-*`) |
 | Image | `tagline-app:dev`, built locally | `ghcr.io/akoskappel/tagline` at `IMAGE_TAG`, built, scanned and published by CI |

@@ -1,3 +1,7 @@
+# Not the folder name: `tagline` is the production project (deploy/compose.yaml). The old
+# folder name keeps the development database volume.
+name: clothing-store
+
 # Container output is kept in at most 3 files of 10 MB each.
 x-logging: &logging
   driver: json-file
